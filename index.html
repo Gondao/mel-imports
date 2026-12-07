@@ -1,0 +1,3895 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Mel Imports — Perfumes Importados &amp; Árabes | Catálogo Oficial</title>
+
+  <!-- Google Fonts: Inter & Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Supabase JS Client -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          },
+          colors: {
+            mel: {
+              brown: '#2E1A12',
+              brownMid: '#3E2419',
+              brownLight: '#543324',
+              gold: '#C69749',
+              goldLight: '#E3C07B',
+              goldPale: '#FAF5EB',
+              bg: '#FFFFFF',
+              surface: '#F7F5F3',
+              border: '#E8E2DC',
+              muted: '#6E645F',
+            },
+          },
+          boxShadow: {
+            soft: '0 8px 30px -4px rgba(46, 26, 18, 0.08)',
+            card: '0 4px 16px rgba(46, 26, 18, 0.05)',
+            cardHover: '0 16px 34px -6px rgba(46, 26, 18, 0.14)',
+            navBottom: '0 -8px 28px rgba(46, 26, 18, 0.10)',
+            glass: '0 8px 32px 0 rgba(46, 26, 18, 0.09)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #FFFFFF;
+      color: #2E1A12;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: calc(5rem + env(safe-area-inset-bottom));
+    }
+
+    @media (min-width: 768px) {
+      body {
+        padding-bottom: 0;
+      }
+    }
+
+    /* =====================================================================
+       EFEITO VIDRO ESTILO APPLE (LIQUID GLASS / FROSTED GLASS)
+    ====================================================================== */
+    .apple-glass {
+      background: rgba(255, 255, 255, 0.80);
+      backdrop-filter: blur(22px) saturate(185%);
+      -webkit-backdrop-filter: blur(22px) saturate(185%);
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      box-shadow: 0 8px 32px rgba(46, 26, 18, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    }
+
+    .apple-glass-warm {
+      background: rgba(250, 246, 242, 0.85);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border: 1px solid rgba(198, 151, 73, 0.25);
+      box-shadow: 0 10px 30px rgba(46, 26, 18, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    }
+
+    .apple-glass-brown {
+      background: rgba(46, 26, 18, 0.92);
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      border: 1px solid rgba(227, 192, 123, 0.28);
+      box-shadow: 0 12px 32px rgba(26, 13, 8, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    .apple-glass-badge {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(14px) saturate(170%);
+      -webkit-backdrop-filter: blur(14px) saturate(170%);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+    }
+
+    .mobile-bottom-nav {
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    /* Slider de Preço Customizado */
+    input[type="range"].mel-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: #E8E2DC;
+      outline: none;
+    }
+
+    input[type="range"].mel-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #2E1A12;
+      border: 3px solid #C69749;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(46, 26, 18, 0.28);
+      transition: transform 0.15s ease;
+    }
+
+    input[type="range"].mel-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+    }
+
+    input[type="range"].mel-slider::-moz-range-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #2E1A12;
+      border: 3px solid #C69749;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(46, 26, 18, 0.28);
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F7F5F3;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C9BEB7;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #C69749;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-fade-up {
+      animation: fadeSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes highlightPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(198, 151, 73, 0); }
+      50% { box-shadow: 0 0 0 6px rgba(198, 151, 73, 0.32); }
+    }
+    .brands-highlight {
+      animation: highlightPulse 1.2s ease-in-out 2;
+    }
+
+    @media (max-width: 640px) {
+      html, body {
+        max-width: 100vw;
+        overflow-x: hidden;
+      }
+      .product-card-actions {
+        flex-direction: column;
+      }
+      #admin-product-modal > div {
+        max-height: 92vh;
+        overflow-y: auto;
+      }
+    }
+  </style>
+</head>
+<body class="bg-white text-mel-brown selection:bg-mel-gold/25 selection:text-mel-brown overflow-x-hidden">
+
+  <!-- TOAST / NOTIFICAÇÕES FLUTUANTES -->
+  <div id="toast-container" class="fixed top-20 right-4 z-[95] flex flex-col gap-2 pointer-events-none max-w-sm w-[calc(100vw-2rem)]"></div>
+
+  <!-- =====================================================================
+       MENU HAMBÚRGUER LATERAL (EXCLUSIVO MOBILE)
+  ====================================================================== -->
+  <div id="mobile-menu-backdrop" onclick="toggleMobileMenu(false)" class="hidden md:hidden fixed inset-0 z-[85] bg-mel-brown/55 backdrop-blur-sm transition-opacity"></div>
+
+  <aside id="mobile-menu-drawer" class="md:hidden fixed top-0 left-0 bottom-0 z-[90] w-[84%] max-w-xs apple-glass bg-white/95 shadow-2xl border-r border-mel-border transform -translate-x-full transition-transform duration-300 flex flex-col">
+    <!-- Topo do Menu Mobile em Marrom -->
+    <div class="px-5 py-4 bg-mel-brown text-white flex items-center justify-between border-b border-mel-gold/30">
+      <div class="flex items-center gap-2.5">
+        <span class="font-serif text-xl font-bold text-white">Mel</span>
+        <span class="text-[11px] font-semibold tracking-[0.22em] uppercase text-mel-goldLight">Imports</span>
+      </div>
+      <button onclick="toggleMobileMenu(false)" class="p-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white" aria-label="Fechar menu">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+    </div>
+
+    <!-- Árvore Hierárquica de Perfumes no Mobile (Feminino & Masculino) -->
+    <div class="flex-1 overflow-y-auto p-4 space-y-2">
+      <p class="px-2 text-[10px] font-bold uppercase tracking-[0.18em] text-mel-muted mb-2">Navegação do Catálogo</p>
+
+      <!-- Início -->
+      <button onclick="navigateTo('home'); toggleMobileMenu(false)" class="w-full flex items-center gap-3 px-3.5 py-3 rounded-xl hover:bg-mel-brown/5 text-sm font-semibold text-mel-brown text-left">
+        <i data-lucide="home" class="w-4 h-4 text-mel-gold"></i>
+        <span>Página Inicial</span>
+      </button>
+
+      <!-- Todos os Perfumes -->
+      <button onclick="filterCatalogHierarchy('all', 'all'); toggleMobileMenu(false)" class="w-full flex items-center justify-between px-3.5 py-3 rounded-xl bg-mel-brown text-white text-sm font-semibold shadow-xs">
+        <span class="flex items-center gap-3">
+          <i data-lucide="sparkles" class="w-4 h-4 text-mel-goldLight"></i>
+          <span>Todos os Perfumes</span>
+        </span>
+        <i data-lucide="chevron-right" class="w-4 h-4 text-mel-goldLight"></i>
+      </button>
+
+      <!-- Subnível Direto: Femininos & Masculinos -->
+      <div class="pl-3 space-y-1 border-l-2 border-mel-gold/40 ml-3 py-1">
+        <button onclick="filterCatalogHierarchy('all', 'Feminino'); toggleMobileMenu(false)" class="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl hover:bg-rose-50 text-xs font-semibold text-mel-brown text-left">
+          <span>👩🏻</span>
+          <span>Todos os Femininos</span>
+        </button>
+        <button onclick="filterCatalogHierarchy('all', 'Masculino'); toggleMobileMenu(false)" class="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl hover:bg-slate-100 text-xs font-semibold text-mel-brown text-left">
+          <span>👨🏻</span>
+          <span>Todos os Masculinos</span>
+        </button>
+      </div>
+
+      <div class="border-t border-mel-border my-2"></div>
+
+      <!-- Grupo Expansível: ÁRABES -->
+      <div class="rounded-2xl border border-mel-border bg-mel-surface/70 overflow-hidden">
+        <button onclick="toggleMobileSubmenu('submenu-arabes')" class="w-full flex items-center justify-between px-3.5 py-3 text-sm font-bold text-mel-brown">
+          <span class="flex items-center gap-2.5">
+            <span>🕌</span>
+            <span>Perfumes Árabes</span>
+            <span class="text-[9px] px-1.5 py-0.5 rounded bg-mel-brown text-mel-goldLight font-semibold">LUXO</span>
+          </span>
+          <i data-lucide="chevron-down" id="icon-submenu-arabes" class="w-4 h-4 text-mel-muted transition-transform"></i>
+        </button>
+        <div id="submenu-arabes" class="hidden px-3 pb-3 space-y-1 border-t border-mel-border/60 pt-2 bg-white/80">
+          <button onclick="filterCatalogHierarchy('Árabe', 'all'); toggleMobileMenu(false)" class="w-full text-left px-3 py-2 rounded-lg text-xs font-semibold text-mel-brown hover:bg-mel-goldPale">
+            Todos os Árabes
+          </button>
+          <button onclick="filterCatalogHierarchy('Árabe', 'Feminino'); toggleMobileMenu(false)" class="w-full text-left px-3 py-2 rounded-lg text-xs font-medium text-mel-brown hover:bg-rose-50 flex items-center gap-2">
+            <span>👩🏻</span> <span>Árabes Femininos</span>
+          </button>
+          <button onclick="filterCatalogHierarchy('Árabe', 'Masculino'); toggleMobileMenu(false)" class="w-full text-left px-3 py-2 rounded-lg text-xs font-medium text-mel-brown hover:bg-slate-100 flex items-center gap-2">
+            <span>👨🏻</span> <span>Árabes Masculinos</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Grupo Expansível: IMPORTADOS -->
+      <div class="rounded-2xl border border-mel-border bg-mel-surface/70 overflow-hidden">
+        <button onclick="toggleMobileSubmenu('submenu-importados')" class="w-full flex items-center justify-between px-3.5 py-3 text-sm font-bold text-mel-brown">
+          <span class="flex items-center gap-2.5">
+            <span>✈️</span>
+            <span>Perfumes Importados</span>
+          </span>
+          <i data-lucide="chevron-down" id="icon-submenu-importados" class="w-4 h-4 text-mel-muted transition-transform"></i>
+        </button>
+        <div id="submenu-importados" class="hidden px-3 pb-3 space-y-1 border-t border-mel-border/60 pt-2 bg-white/80">
+          <button onclick="filterCatalogHierarchy('Importado', 'all'); toggleMobileMenu(false)" class="w-full text-left px-3 py-2 rounded-lg text-xs font-semibold text-mel-brown hover:bg-mel-goldPale">
+            Todos os Importados
+          </button>
+          <button onclick="filterCatalogHierarchy('Importado', 'Feminino'); toggleMobileMenu(false)" class="w-full text-left px-3 py-2 rounded-lg text-xs font-medium text-mel-brown hover:bg-rose-50 flex items-center gap-2">
+            <span>👩🏻</span> <span>Importados Femininos</span>
+          </button>
+          <button onclick="filterCatalogHierarchy('Importado', 'Masculino'); toggleMobileMenu(false)" class="w-full text-left px-3 py-2 rounded-lg text-xs font-medium text-mel-brown hover:bg-slate-100 flex items-center gap-2">
+            <span>👨🏻</span> <span>Importados Masculinos</span>
+          </button>
+        </div>
+      </div>
+
+
+
+      <!-- Marcas -->
+      <button onclick="navigateToBrands(); toggleMobileMenu(false)" class="w-full flex items-center gap-3 px-3.5 py-3 rounded-xl hover:bg-mel-brown/5 text-sm font-semibold text-mel-brown text-left">
+        <i data-lucide="award" class="w-4 h-4 text-mel-gold"></i>
+        <span>Marcas Disponíveis</span>
+      </button>
+    </div>
+
+    <!-- Rodapé do Menu Hambúrguer -->
+    <div class="p-4 border-t border-mel-border bg-mel-surface">
+      <button onclick="navigateTo('admin'); toggleMobileMenu(false)" class="w-full py-2.5 px-4 rounded-xl bg-mel-brown text-white text-xs font-semibold flex items-center justify-center gap-2">
+        <i data-lucide="lock" class="w-3.5 h-3.5 text-mel-goldLight"></i>
+        <span>Área da Proprietária</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- =====================================================================
+       CABEÇALHO PRINCIPAL COM VIDRO TRANSLÚCIDO APPLE E DETALHES MARROM
+  ====================================================================== -->
+  <header class="sticky top-0 z-40 apple-glass border-b border-mel-border/80 transition-all">
+    <!-- Barra superior em Marrom Profundo -->
+    <div class="bg-mel-brown text-[#F5EFEA] text-[11px] sm:text-xs border-b border-mel-gold/20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 h-8 flex items-center justify-between">
+        <span class="flex items-center gap-2 font-medium truncate">
+          <span class="w-1.5 h-1.5 rounded-full bg-mel-gold animate-pulse shrink-0"></span>
+          <span class="truncate">Perfumes 100% Originais e Lacrados • Curadoria Internacional &amp; Árabe</span>
+        </span>
+        <span class="hidden sm:inline-flex items-center gap-1.5 text-[#E6DCD5] shrink-0">
+          Atendimento exclusivo via <strong class="text-mel-goldLight font-semibold">WhatsApp</strong>
+        </span>
+      </div>
+    </div>
+
+    <!-- Linha principal do cabeçalho -->
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 md:py-4 flex items-center justify-between gap-2 sm:gap-4">
+      <!-- LADO ESQUERDO: BOTÃO HAMBÚRGUER (APENAS MOBILE) + LOGO -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button
+          onclick="toggleMobileMenu(true)"
+          class="md:hidden p-2.5 rounded-xl bg-mel-brown/5 hover:bg-mel-brown/10 text-mel-brown border border-mel-brown/15 transition-colors active:scale-95"
+          aria-label="Abrir menu de categorias"
+        >
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+
+        <!-- LOGO MEL IMPORTS -->
+        <button onclick="navigateTo('home')" class="flex items-center gap-2.5 sm:gap-3 text-left group focus:outline-none shrink-0" aria-label="Mel Imports - Página Inicial">
+          <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-[#3E2419] via-[#2E1A12] to-[#1A0D08] border border-mel-gold/60 shadow-md flex items-center justify-center relative overflow-hidden group-hover:border-mel-gold transition-all">
+            <svg viewBox="0 0 64 64" class="w-8 h-8 sm:w-10 sm:h-10" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="melGoldGrad" x1="10" y1="8" x2="54" y2="56" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#F2D59B" />
+                  <stop offset="45%" stop-color="#C69749" />
+                  <stop offset="100%" stop-color="#8C6222" />
+                </linearGradient>
+              </defs>
+              <polygon points="24,10 40,10 44,15 39,21 25,21 20,15" fill="url(#melGoldGrad)" />
+              <line x1="24" y1="10" x2="27" y2="15" stroke="#26140D" stroke-width="0.9" />
+              <line x1="40" y1="10" x2="37" y2="15" stroke="#26140D" stroke-width="0.9" />
+              <line x1="20" y1="15" x2="44" y2="15" stroke="#26140D" stroke-width="0.9" />
+              <line x1="27" y1="15" x2="25" y2="21" stroke="#26140D" stroke-width="0.9" />
+              <line x1="37" y1="15" x2="39" y2="21" stroke="#26140D" stroke-width="0.9" />
+              <rect x="27.5" y="22" width="9" height="3.2" rx="1" fill="url(#melGoldGrad)" />
+              <path d="M35 28.5C45 25 54 27.5 55 34.5C56 41 49.5 46.5 43.5 48.5" stroke="url(#melGoldGrad)" stroke-width="2" stroke-linecap="round" />
+              <path d="M26 28.5C14 31 8 38.5 10.5 45.5C12.8 52 23 53 33 49.5" stroke="url(#melGoldGrad)" stroke-width="2" stroke-linecap="round" />
+              <text x="32" y="44" text-anchor="middle" fill="url(#melGoldGrad)" font-family="Playfair Display, Georgia, serif" font-weight="700" font-size="18">M</text>
+              <path d="M47 31 L48.3 34.2 L51.5 35.5 L48.3 36.8 L47 40 L45.7 36.8 L42.5 35.5 L45.7 34.2 Z" fill="#F5DDA9" />
+            </svg>
+          </div>
+
+          <div class="flex flex-col">
+            <div class="flex items-baseline gap-1.5">
+              <span class="font-serif text-xl sm:text-2xl font-bold tracking-tight text-mel-brown leading-none">Mel</span>
+              <span class="text-xs sm:text-sm font-semibold tracking-[0.22em] uppercase text-mel-gold leading-none">Imports</span>
+            </div>
+            <span class="text-[9px] sm:text-[10px] tracking-[0.22em] uppercase text-mel-muted mt-1 font-medium">Perfumes Importados</span>
+          </div>
+        </button>
+      </div>
+
+      <!-- BARRA DE PESQUISA CENTRALIZADA (Desktop) -->
+      <div class="hidden md:flex flex-1 max-w-xl mx-4">
+        <div class="relative w-full">
+          <i data-lucide="search" class="w-4 h-4 text-mel-brown/60 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          <input
+            type="text"
+            id="desktop-search-input"
+            placeholder="Busque por perfume, marca ou nota olfativa (ex: Lattafa, Dior, Baunilha)..."
+            class="w-full bg-mel-brown/[0.04] hover:bg-mel-brown/[0.07] focus:bg-white/95 text-sm text-mel-brown placeholder-mel-muted pl-11 pr-10 py-2.5 rounded-full border border-mel-brown/10 focus:border-mel-gold/70 focus:ring-2 focus:ring-mel-gold/15 outline-none transition-all"
+            oninput="handleGlobalSearch(this.value)"
+            onkeydown="if(event.key==='Enter') navigateTo('catalog')"
+          />
+          <button
+            id="desktop-search-clear"
+            onclick="clearGlobalSearch()"
+            class="hidden absolute right-3.5 top-1/2 -translate-y-1/2 text-mel-muted hover:text-mel-brown p-1"
+            title="Limpar busca"
+          >
+            <i data-lucide="x" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- ÍCONES DE AÇÃO À DIREITA -->
+      <div class="flex items-center gap-1.5 sm:gap-3">
+        <button
+          onclick="toggleMobileSearch()"
+          class="md:hidden p-2.5 rounded-full text-mel-brown hover:bg-mel-brown/5 transition-colors"
+          aria-label="Pesquisar"
+        >
+          <i data-lucide="search" class="w-5 h-5"></i>
+        </button>
+
+        <button
+          onclick="openFavoritesView()"
+          class="hidden md:flex items-center gap-2 px-3.5 py-2 rounded-full hover:bg-mel-brown/5 text-mel-brown transition-colors relative group"
+          title="Meus Favoritos"
+        >
+          <div class="relative">
+            <i data-lucide="heart" class="w-5 h-5 text-mel-brown group-hover:text-mel-gold transition-colors"></i>
+            <span id="desktop-fav-badge" class="hidden absolute -top-1.5 -right-2 min-w-[18px] h-[18px] px-1 rounded-full bg-mel-gold text-white text-[10px] font-bold flex items-center justify-center">0</span>
+          </div>
+          <span class="text-xs font-medium hidden lg:inline">Favoritos</span>
+        </button>
+
+        <button
+          onclick="toggleCartDrawer(true)"
+          class="hidden md:flex items-center gap-2 px-3.5 py-2 rounded-full hover:bg-mel-brown/5 text-mel-brown transition-colors relative group"
+          title="Minha Sacola"
+        >
+          <div class="relative">
+            <i data-lucide="shopping-bag" class="w-5 h-5 text-mel-brown group-hover:text-mel-gold transition-colors"></i>
+            <span id="desktop-cart-badge" class="absolute -top-1.5 -right-2 min-w-[18px] h-[18px] px-1 rounded-full bg-mel-brown text-white text-[10px] font-bold flex items-center justify-center border border-mel-gold/60">0</span>
+          </div>
+          <span class="text-xs font-medium hidden lg:inline">Sacola</span>
+        </button>
+
+        <button
+          onclick="navigateTo('admin')"
+          id="desktop-admin-btn"
+          class="hidden md:flex items-center gap-2 px-4 py-2 rounded-full bg-mel-brown hover:bg-mel-brownMid text-white border border-mel-gold/40 shadow-xs transition-all"
+          title="Área Administrativa"
+        >
+          <i data-lucide="user-cog" class="w-4 h-4 text-mel-goldLight"></i>
+          <span class="text-xs font-medium" id="desktop-admin-label">Conta</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Barra de busca expansível no Mobile -->
+    <div id="mobile-search-bar" class="hidden md:hidden px-4 pb-3 border-t border-mel-border/60 pt-2.5 bg-white/95">
+      <div class="relative">
+        <i data-lucide="search" class="w-4 h-4 text-mel-muted absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+        <input
+          type="text"
+          id="mobile-search-input"
+          placeholder="Buscar perfume, marca ou notas..."
+          class="w-full bg-mel-surface text-sm text-mel-brown placeholder-mel-muted pl-10 pr-9 py-2.5 rounded-xl border border-mel-border focus:border-mel-gold outline-none"
+          oninput="handleGlobalSearch(this.value)"
+          onkeydown="if(event.key==='Enter') { navigateTo('catalog'); toggleMobileSearch(false); }"
+        />
+        <button onclick="clearGlobalSearch()" class="absolute right-3 top-1/2 -translate-y-1/2 text-mel-muted p-1">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- SEGUNDA BARRA DE NAVEGAÇÃO HIERÁRQUICA (DESKTOP) -->
+    <nav class="hidden md:block border-t border-mel-brown/10 bg-white/60" aria-label="Categorias principais">
+      <div class="max-w-7xl mx-auto px-6 flex items-center justify-center gap-7 h-11 text-sm">
+        <button onclick="navigateTo('home')" data-nav="home" class="nav-cat-link font-medium text-mel-brown hover:text-mel-gold transition-colors py-2.5 border-b-2 border-mel-gold">
+          Início
+        </button>
+
+        <button onclick="filterCatalogHierarchy('all', 'all')" data-nav="all-all" class="nav-cat-link font-medium text-mel-muted hover:text-mel-brown transition-colors py-2.5 border-b-2 border-transparent">
+          Todos os Perfumes
+        </button>
+
+        <button onclick="filterCatalogHierarchy('all', 'Feminino')" data-nav="all-Feminino" class="nav-cat-link font-medium text-mel-muted hover:text-mel-brown transition-colors py-2.5 border-b-2 border-transparent">
+          Femininos
+        </button>
+
+        <button onclick="filterCatalogHierarchy('all', 'Masculino')" data-nav="all-Masculino" class="nav-cat-link font-medium text-mel-muted hover:text-mel-brown transition-colors py-2.5 border-b-2 border-transparent">
+          Masculinos
+        </button>
+
+        <!-- Dropdown Hierárquico: ÁRABES -->
+        <div class="relative group h-full flex items-center">
+          <button onclick="filterCatalogHierarchy('Árabe', 'all')" data-nav="Árabe" class="nav-cat-link font-medium text-mel-muted hover:text-mel-brown transition-colors py-2.5 border-b-2 border-transparent flex items-center gap-1.5">
+            <span>Árabes</span>
+            <span class="text-[9px] px-1.5 py-0.5 rounded bg-mel-brown text-mel-goldLight font-semibold">LUXO</span>
+            <i data-lucide="chevron-down" class="w-3.5 h-3.5 opacity-70"></i>
+          </button>
+          <div class="hidden group-hover:block absolute top-full left-1/2 -translate-x-1/2 pt-1 w-52 z-50">
+            <div class="apple-glass bg-white/95 rounded-2xl p-2 shadow-xl border border-mel-border space-y-1">
+              <button onclick="filterCatalogHierarchy('Árabe', 'all')" class="w-full text-left px-3 py-2 rounded-xl text-xs font-bold text-mel-brown hover:bg-mel-goldPale transition-colors">
+                Todos os Árabes
+              </button>
+              <button onclick="filterCatalogHierarchy('Árabe', 'Feminino')" class="w-full text-left px-3 py-2 rounded-xl text-xs font-medium text-mel-brown hover:bg-rose-50 flex items-center gap-2 transition-colors">
+                <span>👩🏻</span> <span>Árabes Femininos</span>
+              </button>
+              <button onclick="filterCatalogHierarchy('Árabe', 'Masculino')" class="w-full text-left px-3 py-2 rounded-xl text-xs font-medium text-mel-brown hover:bg-slate-100 flex items-center gap-2 transition-colors">
+                <span>👨🏻</span> <span>Árabes Masculinos</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dropdown Hierárquico: IMPORTADOS -->
+        <div class="relative group h-full flex items-center">
+          <button onclick="filterCatalogHierarchy('Importado', 'all')" data-nav="Importado" class="nav-cat-link font-medium text-mel-muted hover:text-mel-brown transition-colors py-2.5 border-b-2 border-transparent flex items-center gap-1">
+            <span>Importados</span>
+            <i data-lucide="chevron-down" class="w-3.5 h-3.5 opacity-70"></i>
+          </button>
+          <div class="hidden group-hover:block absolute top-full left-1/2 -translate-x-1/2 pt-1 w-52 z-50">
+            <div class="apple-glass bg-white/95 rounded-2xl p-2 shadow-xl border border-mel-border space-y-1">
+              <button onclick="filterCatalogHierarchy('Importado', 'all')" class="w-full text-left px-3 py-2 rounded-xl text-xs font-bold text-mel-brown hover:bg-mel-goldPale transition-colors">
+                Todos os Importados
+              </button>
+              <button onclick="filterCatalogHierarchy('Importado', 'Feminino')" class="w-full text-left px-3 py-2 rounded-xl text-xs font-medium text-mel-brown hover:bg-rose-50 flex items-center gap-2 transition-colors">
+                <span>👩🏻</span> <span>Importados Femininos</span>
+              </button>
+              <button onclick="filterCatalogHierarchy('Importado', 'Masculino')" class="w-full text-left px-3 py-2 rounded-xl text-xs font-medium text-mel-brown hover:bg-slate-100 flex items-center gap-2 transition-colors">
+                <span>👨🏻</span> <span>Importados Masculinos</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <button onclick="navigateToBrands()" data-nav="brands" class="nav-cat-link font-medium text-mel-muted hover:text-mel-brown transition-colors py-2.5 border-b-2 border-transparent">
+          Marcas
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- =====================================================================
+       CONTEÚDO PRINCIPAL (VIEWS DINÂMICAS)
+  ====================================================================== -->
+  <main id="app-main" class="min-h-[calc(100vh-140px)]">
+
+    <!-- ===================================================================
+         VIEW 1: PÁGINA INICIAL (HOME)
+    ==================================================================== -->
+    <section id="view-home" class="animate-fade-up">
+      <!-- Banner Principal Centralizado e Equilibrado -->
+      <div class="relative bg-gradient-to-br from-[#FAF6F2] via-[#F2E9E1] to-[#E6D7CB] border-b border-mel-border overflow-hidden">
+        <div class="absolute -right-20 -top-20 w-96 h-96 rounded-full bg-mel-gold/15 blur-3xl pointer-events-none"></div>
+        <div class="absolute left-1/4 bottom-0 w-80 h-80 rounded-full bg-mel-brown/10 blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-14 lg:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center relative z-10">
+          <!-- Texto Principal -->
+          <div class="lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-left space-y-5">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full apple-glass shadow-xs">
+              <span class="w-1.5 h-1.5 rounded-full bg-mel-gold"></span>
+              <span class="text-[11px] font-semibold uppercase tracking-[0.16em] text-mel-brown">Curadoria Exclusiva • 100% Originais</span>
+            </div>
+
+            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-mel-brown tracking-tight leading-[1.15] max-w-2xl">
+              A assinatura olfativa que traduz sua <span class="font-serif italic font-semibold text-mel-gold">elegância</span>.
+            </h1>
+
+            <p class="text-sm sm:text-base text-mel-brown/80 max-w-xl leading-relaxed">
+              Explore nossa seleção refinada de perfumes importados de grife e fragrâncias árabes de alta fixação. Escolha seus favoritos e finalize seu atendimento direto pelo WhatsApp.
+            </p>
+
+            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2">
+              <button
+                onclick="filterCatalogHierarchy('all', 'all')"
+                class="px-6 py-3.5 rounded-xl bg-mel-brown hover:bg-mel-brownMid text-white text-sm font-medium shadow-soft hover:shadow-md transition-all flex items-center gap-2 border border-mel-gold/30"
+              >
+                <span>Explorar Catálogo</span>
+                <i data-lucide="arrow-right" class="w-4 h-4 text-mel-goldLight"></i>
+              </button>
+              <button
+                onclick="filterCatalogHierarchy('Árabe', 'all')"
+                class="px-5 py-3.5 rounded-xl apple-glass hover:bg-white text-mel-brown text-sm font-semibold transition-all"
+              >
+                🕌 Coleção Árabe
+              </button>
+            </div>
+          </div>
+
+          <!-- Vitrine Visual de Destaque no Hero -->
+          <div class="lg:col-span-5 max-w-md mx-auto w-full">
+            <div class="apple-glass rounded-3xl p-5 sm:p-6 relative">
+              <div class="flex flex-col items-center text-center gap-1.5 mb-4 pb-3 border-b border-mel-brown/10">
+                <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-mel-brown flex items-center justify-center gap-1.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-mel-gold"></span>
+                  Seleção Mel Imports
+                  <span class="w-1.5 h-1.5 rounded-full bg-mel-gold"></span>
+                </span>
+                <span class="text-[11px] font-semibold px-3 py-0.5 rounded-full bg-mel-brown text-mel-goldLight">Pronta Entrega</span>
+              </div>
+              <div id="hero-featured-preview" class="grid grid-cols-2 gap-3.5"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Faixa de 3 Pilares em Vidro Marrom Escuro -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 -mt-6 relative z-20">
+        <div class="apple-glass-brown rounded-2xl grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-mel-gold/20 text-white">
+          <div class="p-4 sm:p-5 flex items-center gap-3.5">
+            <div class="w-10 h-10 rounded-xl bg-white/10 border border-mel-gold/40 flex items-center justify-center shrink-0 text-mel-goldLight">
+              <i data-lucide="shield-check" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h3 class="text-xs sm:text-sm font-semibold text-white">100% Originais &amp; Lacrados</h3>
+              <p class="text-xs text-[#DFD5CE] mt-0.5">Procedência garantida com batch code verificável.</p>
+            </div>
+          </div>
+
+          <div class="p-4 sm:p-5 flex items-center gap-3.5">
+            <div class="w-10 h-10 rounded-xl bg-white/10 border border-mel-gold/40 flex items-center justify-center shrink-0 text-mel-goldLight">
+              <i data-lucide="sparkles" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h3 class="text-xs sm:text-sm font-semibold text-white">Curadoria Internacional &amp; Árabe</h3>
+              <p class="text-xs text-[#DFD5CE] mt-0.5">Clássicos franceses, italianos e nicho árabe.</p>
+            </div>
+          </div>
+
+          <div class="p-4 sm:p-5 flex items-center gap-3.5">
+            <div class="w-10 h-10 rounded-xl bg-white/10 border border-mel-gold/40 flex items-center justify-center shrink-0 text-mel-goldLight">
+              <i data-lucide="message-circle" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h3 class="text-xs sm:text-sm font-semibold text-white">Atendimento via WhatsApp</h3>
+              <p class="text-xs text-[#DFD5CE] mt-0.5">Consultoria olfativa e condições especiais diretas.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- NAVEGUE POR ESTILO -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-12 pb-6">
+        <div class="text-center max-w-xl mx-auto mb-8">
+          <span class="text-[11px] font-semibold uppercase tracking-[0.2em] text-mel-gold">Navegue por estilo</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-mel-brown mt-1">Categorias de Perfumes</h2>
+          <p class="text-xs sm:text-sm text-mel-muted mt-1">Escolha abaixo o perfil que você procura</p>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5">
+          <!-- 1. FEMININOS -->
+          <button onclick="filterCatalogHierarchy('all', 'Feminino')" class="group relative overflow-hidden rounded-2xl p-5 bg-gradient-to-br from-[#FFF5F7] via-[#FCE7EC] to-[#F8D7E0] border border-rose-200/80 hover:border-rose-400 shadow-card hover:shadow-cardHover transition-all text-center flex flex-col items-center">
+            <div class="w-[52px] h-[52px] rounded-2xl bg-white/90 backdrop-blur-md border border-rose-200 shadow-xs flex items-center justify-center text-2xl mb-3 group-hover:scale-110 transition-transform">
+              👩🏻
+            </div>
+            <span class="text-[10px] font-bold uppercase tracking-widest text-rose-700 bg-white/80 px-2.5 py-0.5 rounded-full mb-1">Para Ela</span>
+            <h3 class="text-base sm:text-lg font-bold text-[#4A192C]">Femininos</h3>
+            <p class="text-xs text-[#7D3B52] mt-1">Florais, doces e marcantes</p>
+          </button>
+
+          <!-- 2. MASCULINOS -->
+          <button onclick="filterCatalogHierarchy('all', 'Masculino')" class="group relative overflow-hidden rounded-2xl p-5 bg-gradient-to-br from-[#F3F6FA] via-[#E4EBF4] to-[#D4DFEC] border border-slate-300/80 hover:border-slate-500 shadow-card hover:shadow-cardHover transition-all text-center flex flex-col items-center">
+            <div class="w-[52px] h-[52px] rounded-2xl bg-white/90 backdrop-blur-md border border-slate-200 shadow-xs flex items-center justify-center text-2xl mb-3 group-hover:scale-110 transition-transform">
+              👨🏻
+            </div>
+            <span class="text-[10px] font-bold uppercase tracking-widest text-slate-700 bg-white/80 px-2.5 py-0.5 rounded-full mb-1">Para Ele</span>
+            <h3 class="text-base sm:text-lg font-bold text-[#1B2B3C]">Masculinos</h3>
+            <p class="text-xs text-[#43566B] mt-1">Amadeirados, frescos e intensos</p>
+          </button>
+
+          <!-- 3. ÁRABES -->
+          <button onclick="filterCatalogHierarchy('Árabe', 'all')" class="group relative overflow-hidden rounded-2xl p-5 bg-gradient-to-br from-[#3E2419] via-[#2E1A12] to-[#1F110B] border border-mel-gold/50 hover:border-mel-goldLight shadow-card hover:shadow-cardHover transition-all text-center flex flex-col items-center text-white">
+            <div class="w-[52px] h-[52px] rounded-2xl bg-white/10 backdrop-blur-md border border-mel-gold/40 shadow-xs flex items-center justify-center text-2xl mb-3 group-hover:scale-110 transition-transform">
+              🕌
+            </div>
+            <span class="text-[10px] font-bold uppercase tracking-widest text-mel-goldLight bg-white/10 px-2.5 py-0.5 rounded-full mb-1">Alta Fixação</span>
+            <h3 class="text-base sm:text-lg font-bold text-white">Árabes</h3>
+            <p class="text-xs text-[#DFD5CE] mt-1">Oud, âmbar, especiarias e luxo</p>
+          </button>
+
+          <!-- 4. IMPORTADOS -->
+          <button onclick="filterCatalogHierarchy('Importado', 'all')" class="group relative overflow-hidden rounded-2xl p-5 bg-gradient-to-br from-[#FAF6EE] via-[#F3E9D2] to-[#E8D7B4] border border-amber-300/80 hover:border-mel-gold shadow-card hover:shadow-cardHover transition-all text-center flex flex-col items-center">
+            <div class="w-[52px] h-[52px] rounded-2xl bg-white/90 backdrop-blur-md border border-amber-200 shadow-xs flex items-center justify-center text-2xl mb-3 group-hover:scale-110 transition-transform">
+              ✈️
+            </div>
+            <span class="text-[10px] font-bold uppercase tracking-widest text-amber-900 bg-white/80 px-2.5 py-0.5 rounded-full mb-1">Grifes</span>
+            <h3 class="text-base sm:text-lg font-bold text-mel-brown">Importados</h3>
+            <p class="text-xs text-mel-brown/80 mt-1">Clássicos franceses e internacionais</p>
+          </button>
+        </div>
+      </div>
+
+      <!-- Seção: Perfumes em Destaque -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8">
+        <div class="flex items-end justify-between mb-6">
+          <div>
+            <span class="text-[11px] font-semibold uppercase tracking-[0.18em] text-mel-gold">Curadoria da Semana</span>
+            <h2 class="text-xl sm:text-2xl font-bold text-mel-brown mt-1">Perfumes em Destaque</h2>
+          </div>
+          <button onclick="filterCatalogHierarchy('all', 'all')" class="text-xs sm:text-sm font-semibold text-mel-brown hover:text-mel-gold flex items-center gap-1 transition-colors">
+            <span>Ver todos</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+        <div id="home-featured-grid" class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6"></div>
+      </div>
+
+      <!-- Seção: Marcas Disponíveis -->
+      <div id="home-brands-section" class="scroll-mt-32 bg-gradient-to-r from-[#2E1A12] via-[#3B2218] to-[#2E1A12] border-y border-mel-gold/30 py-11 my-4 relative overflow-hidden">
+        <div class="absolute right-10 -top-10 w-64 h-64 rounded-full bg-mel-gold/10 blur-3xl pointer-events-none"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 relative z-10 text-center sm:text-left">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
+            <div>
+              <span class="text-[11px] font-semibold uppercase tracking-[0.18em] text-mel-goldLight">Grifes &amp; Casas de Perfumaria</span>
+              <h2 class="text-xl sm:text-2xl font-bold text-white mt-1">Marcas Disponíveis</h2>
+            </div>
+            <button onclick="resetFilters(); navigateTo('catalog')" class="text-xs font-semibold text-mel-goldLight hover:text-white transition-colors self-center sm:self-auto">
+              Filtrar por marca no catálogo →
+            </button>
+          </div>
+          <div id="home-brands-list" class="flex flex-wrap justify-center sm:justify-start gap-2.5 sm:gap-3"></div>
+        </div>
+      </div>
+
+      <!-- Seção: Mais Vendidos -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8">
+        <div class="flex items-end justify-between mb-6">
+          <div>
+            <span class="text-[11px] font-semibold uppercase tracking-[0.18em] text-mel-gold">Os favoritos das clientes</span>
+            <h2 class="text-xl sm:text-2xl font-bold text-mel-brown mt-1">Mais Vendidos</h2>
+          </div>
+          <button onclick="filterCatalogHierarchy('all', 'all')" class="text-xs sm:text-sm font-semibold text-mel-brown hover:text-mel-gold flex items-center gap-1">
+            <span>Explorar</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+        <div id="home-bestsellers-grid" class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6"></div>
+      </div>
+
+      <!-- Seção: Novidades -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-4 pb-12">
+        <div class="flex items-end justify-between mb-6">
+          <div>
+            <span class="text-[11px] font-semibold uppercase tracking-[0.18em] text-mel-gold">Recém-chegados</span>
+            <h2 class="text-xl sm:text-2xl font-bold text-mel-brown mt-1">Novidades no Catálogo</h2>
+          </div>
+        </div>
+        <div id="home-newarrivals-grid" class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         VIEW 2: CATÁLOGO DE PERFUMES (ENXUTO NO MOBILE + GAVETA DE FILTROS + SLIDER DE PREÇO)
+    ==================================================================== -->
+    <section id="view-catalog" class="hidden max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-10 animate-fade-up">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 border-b border-mel-border">
+        <div>
+          <nav class="flex items-center gap-2 text-xs text-mel-muted mb-2">
+            <button onclick="navigateTo('home')" class="hover:text-mel-brown">Início</button>
+            <span>/</span>
+            <span class="text-mel-brown font-medium" id="catalog-breadcrumb-label">Catálogo</span>
+          </nav>
+          <h1 class="text-2xl sm:text-3xl font-bold text-mel-brown tracking-tight" id="catalog-heading">Todos os Perfumes</h1>
+          <p class="text-xs sm:text-sm text-mel-muted mt-1" id="catalog-count-label">Carregando fragrâncias...</p>
+        </div>
+
+        <!-- Barra Compacta de Ação (Ordenar + Botão Filtrar Enxuto no Mobile) -->
+        <div class="flex items-center justify-between sm:justify-end gap-2.5 w-full sm:w-auto">
+          <div class="flex items-center gap-2 flex-1 sm:flex-initial">
+            <label for="sort-select" class="text-xs font-medium text-mel-muted whitespace-nowrap">Ordenar:</label>
+            <select
+              id="sort-select"
+              onchange="applyFilters()"
+              class="w-full sm:w-auto bg-mel-surface border border-mel-border rounded-xl px-3 py-2.5 text-xs sm:text-sm font-medium text-mel-brown focus:border-mel-gold outline-none"
+            >
+              <option value="featured">Destaques</option>
+              <option value="price-asc">Menor Preço</option>
+              <option value="price-desc">Maior Preço</option>
+              <option value="alpha-asc">Ordem A-Z</option>
+            </select>
+          </div>
+
+          <!-- Botão Único de Filtros (Abre gaveta limpa no mobile ou mostra barra no desktop) -->
+          <button
+            onclick="toggleCatalogFilterDrawer(true)"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-mel-brown hover:bg-mel-brownMid text-white text-xs sm:text-sm font-semibold shadow-xs transition-all shrink-0 border border-mel-gold/40"
+          >
+            <i data-lucide="sliders-horizontal" class="w-4 h-4 text-mel-goldLight"></i>
+            <span>Filtrar</span>
+            <span id="active-filters-badge" class="hidden px-1.5 py-0.5 rounded-full bg-mel-gold text-mel-brown text-[10px] font-bold">0</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Chips ativos resumidos (aparece apenas se houver algum filtro aplicado) -->
+      <div id="active-filter-chips" class="hidden flex flex-wrap items-center gap-2 mt-4"></div>
+
+      <!-- Grade de Perfumes -->
+      <div id="catalog-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6 mt-6"></div>
+
+      <div id="catalog-empty" class="hidden text-center py-16 px-4 apple-glass-warm rounded-2xl mt-6">
+        <div class="w-12 h-12 rounded-full bg-mel-brown text-mel-goldLight flex items-center justify-center mx-auto mb-3">
+          <i data-lucide="search-x" class="w-6 h-6"></i>
+        </div>
+        <h3 class="text-base font-bold text-mel-brown">Nenhum perfume encontrado nesta combinação</h3>
+        <p class="text-xs sm:text-sm text-mel-muted mt-1 max-w-md mx-auto">
+          Tente aumentar o valor máximo na barra de preço ou limpar os filtros selecionados.
+        </p>
+        <button onclick="resetFilters()" class="mt-4 px-5 py-2.5 rounded-xl bg-mel-brown text-white text-xs font-medium">
+          Mostrar todos os perfumes
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         GAVETA / MODAL DE FILTROS HIERÁRQUICOS + SLIDER DE PREÇO (R$ 0 a R$ 10.000)
+    ==================================================================== -->
+    <div id="catalog-filter-backdrop" onclick="toggleCatalogFilterDrawer(false)" class="hidden fixed inset-0 z-[75] bg-mel-brown/55 backdrop-blur-sm transition-opacity"></div>
+
+    <aside id="catalog-filter-drawer" class="fixed top-0 right-0 bottom-0 z-[80] w-full max-w-md apple-glass bg-white/95 shadow-2xl border-l border-mel-border transform translate-x-full transition-transform duration-300 flex flex-col">
+      <!-- Cabeçalho da Gaveta de Filtros -->
+      <div class="px-5 py-4 bg-mel-brown text-white flex items-center justify-between border-b border-mel-gold/30">
+        <div class="flex items-center gap-2">
+          <i data-lucide="sliders-horizontal" class="w-4 h-4 text-mel-goldLight"></i>
+          <h2 class="text-base font-bold text-white">Filtrar Perfumes</h2>
+        </div>
+        <button onclick="toggleCatalogFilterDrawer(false)" class="p-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Conteúdo Rolável dos Filtros -->
+      <div class="flex-1 overflow-y-auto p-5 space-y-5">
+        <!-- 1. Busca Rápida -->
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-mel-brown mb-2">Buscar por Nome ou Nota</label>
+          <div class="relative">
+            <i data-lucide="search" class="w-4 h-4 text-mel-muted absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <input
+              type="text"
+              id="catalog-search-input"
+              placeholder="Ex: Lattafa, Baunilha, Silver Scent..."
+              oninput="syncSearchInputs(this.value)"
+              class="w-full bg-mel-surface border border-mel-border rounded-xl pl-10 pr-4 py-2.5 text-xs sm:text-sm text-mel-brown placeholder-mel-muted focus:bg-white focus:border-mel-gold outline-none"
+            />
+          </div>
+        </div>
+
+        <!-- 2. Árvore Hierárquica de Categorias & Públicos -->
+        <div class="space-y-2.5">
+          <label class="block text-xs font-bold uppercase tracking-wider text-mel-brown">Árvore de Categorias</label>
+
+          <!-- Todos -->
+          <button onclick="selectDrawerHierarchy('all', 'all')" id="tree-btn-all-all" class="tree-filter-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl border text-xs font-semibold transition-all">
+            <span>✨ Todos os Perfumes</span>
+            <i data-lucide="check" class="w-4 h-4 hidden check-icon"></i>
+          </button>
+
+          <!-- Todos os Femininos / Todos os Masculinos -->
+          <div class="grid grid-cols-2 gap-2">
+            <button onclick="selectDrawerHierarchy('all', 'Feminino')" id="tree-btn-all-Feminino" class="tree-filter-btn flex items-center justify-between px-3 py-2.5 rounded-xl border text-xs font-semibold transition-all">
+              <span>👩🏻 Femininos</span>
+              <i data-lucide="check" class="w-3.5 h-3.5 hidden check-icon"></i>
+            </button>
+            <button onclick="selectDrawerHierarchy('all', 'Masculino')" id="tree-btn-all-Masculino" class="tree-filter-btn flex items-center justify-between px-3 py-2.5 rounded-xl border text-xs font-semibold transition-all">
+              <span>👨🏻 Masculinos</span>
+              <i data-lucide="check" class="w-3.5 h-3.5 hidden check-icon"></i>
+            </button>
+          </div>
+
+          <!-- Bloco Árabes -->
+          <div class="p-3 rounded-2xl bg-mel-surface/80 border border-mel-border space-y-2">
+            <button onclick="selectDrawerHierarchy('Árabe', 'all')" id="tree-btn-Árabe-all" class="tree-filter-btn w-full flex items-center justify-between px-3 py-2 rounded-xl border text-xs font-bold transition-all">
+              <span>🕌 Perfumes Árabes (Todos)</span>
+              <i data-lucide="check" class="w-3.5 h-3.5 hidden check-icon"></i>
+            </button>
+            <div class="grid grid-cols-2 gap-2 pl-2">
+              <button onclick="selectDrawerHierarchy('Árabe', 'Feminino')" id="tree-btn-Árabe-Feminino" class="tree-filter-btn flex items-center justify-between px-3 py-2 rounded-xl border text-xs font-medium transition-all">
+                <span>👩🏻 Árabe Fem.</span>
+                <i data-lucide="check" class="w-3.5 h-3.5 hidden check-icon"></i>
+              </button>
+              <button onclick="selectDrawerHierarchy('Árabe', 'Masculino')" id="tree-btn-Árabe-Masculino" class="tree-filter-btn flex items-center justify-between px-3 py-2 rounded-xl border text-xs font-medium transition-all">
+                <span>👨🏻 Árabe Masc.</span>
+                <i data-lucide="check" class="w-3.5 h-3.5 hidden check-icon"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Bloco Importados -->
+          <div class="p-3 rounded-2xl bg-mel-surface/80 border border-mel-border space-y-2">
+            <button onclick="selectDrawerHierarchy('Importado', 'all')" id="tree-btn-Importado-all" class="tree-filter-btn w-full flex items-center justify-between px-3 py-2 rounded-xl border text-xs font-bold transition-all">
+              <span>✈️ Perfumes Importados (Todos)</span>
+              <i data-lucide="check" class="w-3.5 h-3.5 hidden check-icon"></i>
+            </button>
+            <div class="grid grid-cols-2 gap-2 pl-2">
+              <button onclick="selectDrawerHierarchy('Importado', 'Feminino')" id="tree-btn-Importado-Feminino" class="tree-filter-btn flex items-center justify-between px-3 py-2 rounded-xl border text-xs font-medium transition-all">
+                <span>👩🏻 Import. Fem.</span>
+                <i data-lucide="check" class="w-3.5 h-3.5 hidden check-icon"></i>
+              </button>
+              <button onclick="selectDrawerHierarchy('Importado', 'Masculino')" id="tree-filter-btn-Importado-Masculino" class="tree-filter-btn flex items-center justify-between px-3 py-2 rounded-xl border text-xs font-medium transition-all">
+                <span>👨🏻 Import. Masc.</span>
+                <i data-lucide="check" class="w-3.5 h-3.5 hidden check-icon"></i>
+              </button>
+            </div>
+          </div>
+
+
+        </div>
+
+        <!-- 3. Todas as Marcas -->
+        <div>
+          <label for="filter-brand" class="block text-xs font-bold uppercase tracking-wider text-mel-brown mb-2">Marca</label>
+          <select
+            id="filter-brand"
+            onchange="applyFilters()"
+            class="w-full bg-mel-surface border border-mel-border rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-medium text-mel-brown focus:bg-white focus:border-mel-gold outline-none"
+          >
+            <option value="all">Todas as Marcas</option>
+          </select>
+        </div>
+
+        <!-- 4. Barra Deslizante de Preço (R$ 0 até R$ 10.000) -->
+        <div class="p-4 rounded-2xl apple-glass-warm space-y-3">
+          <div class="flex items-center justify-between">
+            <label for="price-range-slider" class="text-xs font-bold uppercase tracking-wider text-mel-brown">Faixa de Preço</label>
+            <span id="price-slider-display" class="text-xs font-bold px-2.5 py-1 rounded-full bg-mel-brown text-mel-goldLight">
+              Até R$ 10.000 (Todos)
+            </span>
+          </div>
+
+          <input
+            type="range"
+            id="price-range-slider"
+            min="0"
+            max="10000"
+            step="50"
+            value="10000"
+            oninput="handlePriceSliderChange(this.value)"
+            class="mel-slider"
+          />
+
+          <div class="flex items-center justify-between text-[11px] font-medium text-mel-muted">
+            <span>R$ 0</span>
+            <span>R$ 2.500</span>
+            <span>R$ 5.000</span>
+            <span>R$ 10.000+</span>
+          </div>
+        </div>
+
+        <!-- 5. Apenas Favoritos -->
+        <div>
+          <button
+            id="filter-only-favs"
+            onclick="toggleFavoritesOnlyFilter()"
+            class="w-full flex items-center justify-between px-4 py-3 rounded-xl text-xs font-semibold border border-mel-border bg-white text-mel-brown hover:border-mel-gold transition-all"
+          >
+            <span class="flex items-center gap-2">
+              <i data-lucide="heart" class="w-4 h-4 text-mel-gold"></i>
+              <span>Mostrar apenas meus favoritos</span>
+            </span>
+            <span id="fav-toggle-status" class="text-[11px] font-bold">Não</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Rodapé da Gaveta de Filtros -->
+      <div class="p-4 border-t border-mel-border bg-mel-surface flex items-center gap-3">
+        <button onclick="resetFilters()" class="flex-1 py-3 rounded-xl border border-mel-border bg-white text-xs font-semibold text-mel-brown hover:bg-mel-goldPale transition-colors">
+          Limpar Tudo
+        </button>
+        <button onclick="toggleCatalogFilterDrawer(false)" class="flex-1 py-3 rounded-xl bg-mel-brown hover:bg-mel-brownMid text-white text-xs font-bold shadow-soft transition-colors">
+          Ver Resultados
+        </button>
+      </div>
+    </aside>
+
+    <!-- ===================================================================
+         VIEW 3: PAINEL ADMINISTRATIVO ULTRA-SIMPLES + CONTROLE DE ESTOQUE
+    ==================================================================== -->
+    <section id="view-admin" class="hidden max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-10 animate-fade-up">
+      <!-- TELA DE ENTRADA SIMPLIFICADA -->
+      <div id="admin-auth-gate" class="max-w-md mx-auto my-6 sm:my-12 apple-glass rounded-3xl p-6 sm:p-8">
+        <div class="text-center mb-6">
+          <div class="w-14 h-14 rounded-2xl bg-mel-brown text-mel-goldLight flex items-center justify-center mx-auto mb-3 border border-mel-gold/40 shadow-md">
+            <i data-lucide="sparkles" class="w-6 h-6"></i>
+          </div>
+          <span class="text-[11px] font-semibold uppercase tracking-[0.2em] text-mel-gold">Acesso da Loja</span>
+          <h1 class="text-xl sm:text-2xl font-bold text-mel-brown mt-1">Área da Proprietária</h1>
+          <p class="text-xs sm:text-sm text-mel-muted mt-1.5 leading-relaxed">
+            Bem-vinda! Aqui você cadastra perfumes, controla quantas unidades tem em estoque e acompanha os pedidos do WhatsApp.
+          </p>
+        </div>
+
+        <form id="supabase-login-form" onsubmit="handleSupabaseLogin(event)" class="space-y-4">
+          <div>
+            <label class="block text-xs font-semibold text-mel-brown mb-1">E-mail da Administradora</label>
+            <input
+              type="email"
+              id="admin-email-input"
+              required
+              autocomplete="email"
+              placeholder="admin@melimports.com.br"
+              class="w-full bg-mel-surface border border-mel-border rounded-xl px-3.5 py-2.5 text-sm text-mel-brown outline-none focus:bg-white focus:border-mel-gold"
+            />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-mel-brown mb-1">Senha</label>
+            <input
+              type="password"
+              id="admin-password-input"
+              required
+              autocomplete="current-password"
+              placeholder="••••••••"
+              class="w-full bg-mel-surface border border-mel-border rounded-xl px-3.5 py-2.5 text-sm text-mel-brown outline-none focus:bg-white focus:border-mel-gold"
+            />
+          </div>
+          <button
+            type="submit"
+            id="admin-login-submit-btn"
+            class="w-full py-3.5 rounded-xl bg-mel-brown hover:bg-mel-brownMid text-white text-sm font-semibold shadow-soft transition-all flex items-center justify-center gap-2 border border-mel-gold/40"
+          >
+            <i data-lucide="lock" class="w-4 h-4 text-mel-goldLight"></i>
+            <span>Entrar no Painel Administrativo</span>
+          </button>
+        </form>
+      </div>
+
+      <!-- PAINEL ADMINISTRATIVO -->
+      <div id="admin-dashboard-container" class="hidden space-y-6">
+        <!-- Cabeçalho de Boas-Vindas -->
+        <div class="apple-glass-brown rounded-2xl p-5 sm:p-6 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <span class="px-2.5 py-0.5 rounded-full bg-white/10 text-mel-goldLight text-[11px] font-semibold border border-mel-gold/40" id="admin-session-badge">Painel Ativo</span>
+            <h1 class="text-xl sm:text-2xl font-bold text-white mt-1.5">Olá, Mel Imports! 👋</h1>
+            <p class="text-xs sm:text-sm text-[#DFD5CE]">Controle seu estoque, preços e pedidos de forma simples.</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button onclick="openProductFormModal()" class="px-4 py-2.5 rounded-xl bg-mel-gold hover:bg-mel-goldLight text-mel-brown text-xs font-bold shadow-sm transition-colors flex items-center gap-1.5">
+              <i data-lucide="plus" class="w-4 h-4"></i>
+              <span>+ Cadastrar Perfume</span>
+            </button>
+            <button onclick="navigateTo('home')" class="px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-medium text-white transition-colors">
+              Ver Site
+            </button>
+            <button onclick="logoutAdmin()" class="px-3 py-2.5 rounded-xl bg-red-500/20 hover:bg-red-500/30 text-red-200 text-xs font-medium transition-colors">
+              Sair
+            </button>
+          </div>
+        </div>
+
+        <!-- Menu de Abas -->
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 border-b border-mel-border">
+          <button onclick="switchAdminTab('dashboard')" data-admin-tab="dashboard" class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap bg-mel-brown text-white flex items-center gap-2">
+            <i data-lucide="layout-grid" class="w-4 h-4"></i>
+            <span>Resumo da Loja</span>
+          </button>
+          <button onclick="switchAdminTab('products')" data-admin-tab="products" class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap text-mel-muted hover:text-mel-brown hover:bg-mel-surface flex items-center gap-2">
+            <i data-lucide="package" class="w-4 h-4"></i>
+            <span>Estoque &amp; Preços</span>
+          </button>
+          <button onclick="switchAdminTab('orders')" data-admin-tab="orders" class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap text-mel-muted hover:text-mel-brown hover:bg-mel-surface flex items-center gap-2">
+            <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+            <span>Pedidos WhatsApp</span>
+          </button>
+          <button onclick="switchAdminTab('integrations')" data-admin-tab="integrations" class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap text-mel-muted hover:text-mel-brown hover:bg-mel-surface flex items-center gap-2">
+            <i data-lucide="settings" class="w-4 h-4"></i>
+            <span>Configurações</span>
+          </button>
+          <button onclick="switchAdminTab('backup')" data-admin-tab="backup" class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap text-mel-muted hover:text-mel-brown hover:bg-mel-surface flex items-center gap-2">
+            <i data-lucide="download" class="w-4 h-4"></i>
+            <span>Salvar Cópia</span>
+          </button>
+        </div>
+
+        <!-- ABA A: RESUMO DA LOJA -->
+        <div id="admin-tab-dashboard" class="space-y-6">
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-4">
+            <div class="apple-glass-warm p-5 rounded-2xl flex items-center gap-4">
+              <div class="w-12 h-12 rounded-2xl bg-mel-brown text-mel-goldLight flex items-center justify-center shrink-0">
+                <i data-lucide="sparkles" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <span class="text-xs text-mel-muted block">Perfumes Cadastrados</span>
+                <p class="text-2xl font-bold text-mel-brown" id="kpi-total-products">0</p>
+                <span class="text-[11px] text-emerald-700 font-medium" id="kpi-available-label">0 ativos na loja</span>
+              </div>
+            </div>
+
+            <div class="apple-glass-warm p-5 rounded-2xl flex items-center gap-4">
+              <div class="w-12 h-12 rounded-2xl bg-mel-brown text-mel-goldLight flex items-center justify-center shrink-0">
+                <i data-lucide="boxes" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <span class="text-xs text-mel-muted block">Unidades em Estoque</span>
+                <p class="text-2xl font-bold text-mel-brown" id="kpi-total-stock">0</p>
+                <span class="text-[11px] text-amber-800 font-medium" id="kpi-lowstock-label">0 com estoque baixo</span>
+              </div>
+            </div>
+
+            <div class="apple-glass-warm p-5 rounded-2xl flex items-center gap-4">
+              <div class="w-12 h-12 rounded-2xl bg-mel-brown text-mel-goldLight flex items-center justify-center shrink-0">
+                <i data-lucide="message-circle" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <span class="text-xs text-mel-muted block">Pedidos Recebidos</span>
+                <p class="text-2xl font-bold text-mel-brown" id="kpi-total-orders">0</p>
+                <span class="text-[11px] text-mel-muted">Via WhatsApp</span>
+              </div>
+            </div>
+
+            <div class="apple-glass-warm p-5 rounded-2xl flex items-center gap-4">
+              <div class="w-12 h-12 rounded-2xl bg-mel-brown text-mel-goldLight flex items-center justify-center shrink-0">
+                <i data-lucide="trending-up" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <span class="text-xs text-mel-muted block">Lucro Médio</span>
+                <p class="text-2xl font-bold text-emerald-700" id="kpi-avg-margin">0%</p>
+                <span class="text-[11px] text-mel-muted">Privado da loja</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Alerta de Estoque Baixo ou Esgotado -->
+          <div id="low-stock-alert-box" class="hidden p-4 rounded-2xl bg-amber-50 border border-amber-300 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <i data-lucide="alert-triangle" class="w-5 h-5 text-amber-700 shrink-0"></i>
+              <div>
+                <h3 class="text-xs sm:text-sm font-bold text-amber-900">Atenção ao Estoque!</h3>
+                <p class="text-xs text-amber-800" id="low-stock-alert-text"></p>
+              </div>
+            </div>
+            <button onclick="switchAdminTab('products')" class="px-3.5 py-2 rounded-xl bg-amber-800 text-white text-xs font-semibold shrink-0">
+              Ajustar Estoque
+            </button>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-mel-border p-5 sm:p-6 shadow-card">
+            <h2 class="text-base font-bold text-mel-brown mb-1">Guia Rápido de Uso</h2>
+            <p class="text-xs text-mel-muted mb-4">Clique em uma das opções abaixo para gerenciar sua loja:</p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+              <button onclick="openProductFormModal()" class="p-4 rounded-2xl bg-mel-surface hover:bg-mel-goldPale/60 border border-mel-border hover:border-mel-gold text-left transition-all">
+                <span class="text-lg block mb-1">➕</span>
+                <h3 class="text-sm font-bold text-mel-brown">1. Adicionar Novo Perfume</h3>
+                <p class="text-xs text-mel-muted mt-1">Cadastre foto, tipo, público, preço e quantidade em estoque.</p>
+              </button>
+
+              <button onclick="switchAdminTab('products')" class="p-4 rounded-2xl bg-mel-surface hover:bg-mel-goldPale/60 border border-mel-border hover:border-mel-gold text-left transition-all">
+                <span class="text-lg block mb-1">📦</span>
+                <h3 class="text-sm font-bold text-mel-brown">2. Controlar Estoque &amp; Preços</h3>
+                <p class="text-xs text-mel-muted mt-1">Use os botões + e - para atualizar quantas unidades ainda tem na loja.</p>
+              </button>
+
+              <button onclick="switchAdminTab('orders')" class="p-4 rounded-2xl bg-mel-surface hover:bg-mel-goldPale/60 border border-mel-border hover:border-mel-gold text-left transition-all">
+                <span class="text-lg block mb-1">📲</span>
+                <h3 class="text-sm font-bold text-mel-brown">3. Ver Pedidos de Clientes</h3>
+                <p class="text-xs text-mel-muted mt-1">Acompanhe os pedidos enviados pelo WhatsApp e dê baixa.</p>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ABA B: CONTROLE DE ESTOQUE & FINANCEIRO PRIVADO -->
+        <div id="admin-tab-products" class="hidden space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 apple-glass-warm p-5 rounded-2xl">
+            <div>
+              <h2 class="text-base sm:text-lg font-bold text-mel-brown">Controle de Estoque &amp; Valores Privados</h2>
+              <p class="text-xs text-mel-muted">Quando o estoque chega a <strong>0</strong>, o perfume aparece automaticamente como <strong>Esgotado</strong> na loja.</p>
+            </div>
+            <button onclick="openProductFormModal()" class="px-4 py-2.5 rounded-xl bg-mel-brown hover:bg-mel-brownMid text-white text-xs sm:text-sm font-medium flex items-center gap-2 self-start">
+              <i data-lucide="plus-circle" class="w-4 h-4 text-mel-goldLight"></i>
+              <span>Cadastrar Novo Perfume</span>
+            </button>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-mel-border shadow-card overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead>
+                  <tr class="bg-mel-surface border-b border-mel-border text-mel-muted text-[11px] uppercase tracking-wider">
+                    <th class="py-3.5 px-4">Perfume</th>
+                    <th class="py-3.5 px-4">Tipo / Público</th>
+                    <th class="py-3.5 px-4">Estoque na Loja</th>
+                    <th class="py-3.5 px-4">Custo (Seu)</th>
+                    <th class="py-3.5 px-4">Preço na Loja</th>
+                    <th class="py-3.5 px-4">Mínimo (Seu)</th>
+                    <th class="py-3.5 px-4">Vitrine</th>
+                    <th class="py-3.5 px-4 text-right">Ações</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-products-tbody" class="divide-y divide-mel-border"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Simulador Privado -->
+          <div class="apple-glass-warm rounded-2xl p-5 sm:p-6">
+            <div class="flex items-center gap-2 mb-1">
+              <i data-lucide="calculator" class="w-4 h-4 text-mel-gold"></i>
+              <h3 class="text-base font-bold text-mel-brown">Calculadora de Desconto &amp; Parcelas (Para WhatsApp)</h3>
+            </div>
+            <p class="text-xs text-mel-muted mb-5">Simule descontos ou parcelamentos na hora de atender a cliente.</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+              <div>
+                <label class="block text-xs font-medium text-mel-brown mb-1">Escolha o Perfume</label>
+                <select id="sim-product-select" onchange="runNegotiationSimulator()" class="w-full bg-white border border-mel-border rounded-xl px-3 py-2.5 text-xs sm:text-sm text-mel-brown outline-none focus:border-mel-gold"></select>
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-mel-brown mb-1">Desconto (%)</label>
+                <input type="number" id="sim-discount-input" value="0" min="0" max="70" step="1" oninput="runNegotiationSimulator()" class="w-full bg-white border border-mel-border rounded-xl px-3 py-2.5 text-xs sm:text-sm text-mel-brown outline-none focus:border-mel-gold" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-mel-brown mb-1">Entrada (R$)</label>
+                <input type="number" id="sim-downpayment-input" value="0" min="0" step="10" oninput="runNegotiationSimulator()" class="w-full bg-white border border-mel-border rounded-xl px-3 py-2.5 text-xs sm:text-sm text-mel-brown outline-none focus:border-mel-gold" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-mel-brown mb-1">Parcelas / Promissória</label>
+                <select id="sim-installments-select" onchange="runNegotiationSimulator()" class="w-full bg-white border border-mel-border rounded-xl px-3 py-2.5 text-xs sm:text-sm text-mel-brown outline-none focus:border-mel-gold">
+                  <option value="1">À vista (1x)</option>
+                  <option value="2">2x sem juros / Promissória</option>
+                  <option value="3">3x sem juros / Promissória</option>
+                  <option value="4">4x Promissória</option>
+                  <option value="6">6x Cartão / Promissória</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="sim-result-box" class="mt-5 p-4 rounded-xl bg-white/95 border border-mel-border grid grid-cols-2 sm:grid-cols-4 gap-4"></div>
+          </div>
+        </div>
+
+        <!-- ABA C: SOLICITAÇÕES & PLANILHAS -->
+        <div id="admin-tab-orders" class="hidden space-y-5">
+          <div class="apple-glass-warm p-5 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 class="text-base sm:text-lg font-bold text-mel-brown">Solicitações de Pedidos (WhatsApp &amp; Google Planilhas)</h2>
+              <p class="text-xs text-mel-muted">Ao finalizar um pedido no site, o estoque é descontado automaticamente.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="sheets-status-pill" class="px-3 py-1.5 rounded-full text-xs font-medium bg-white text-mel-muted border border-mel-border">
+                Planilha: Opcional
+              </span>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-mel-border shadow-card overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead>
+                  <tr class="bg-mel-surface border-b border-mel-border text-mel-muted text-[11px] uppercase tracking-wider">
+                    <th class="py-3.5 px-4">Data / Horário</th>
+                    <th class="py-3.5 px-4">Cliente</th>
+                    <th class="py-3.5 px-4">Telefone</th>
+                    <th class="py-3.5 px-4">Produtos Solicitados</th>
+                    <th class="py-3.5 px-4">Total Estimado</th>
+                    <th class="py-3.5 px-4">Situação do Pedido</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-orders-tbody" class="divide-y divide-mel-border"></tbody>
+              </table>
+            </div>
+            <div id="admin-orders-empty" class="hidden py-12 text-center text-xs sm:text-sm text-mel-muted">
+              Nenhuma solicitação registrada ainda. Quando um cliente finalizar um pedido pelo WhatsApp, ele aparecerá aqui automaticamente.
+            </div>
+          </div>
+        </div>
+
+        <!-- ABA D: INTEGRAÇÕES -->
+        <div id="admin-tab-integrations" class="hidden space-y-6">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="bg-white rounded-2xl border border-mel-border p-5 sm:p-6 shadow-card space-y-4">
+              <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-mel-brown text-mel-goldLight flex items-center justify-center">
+                  <i data-lucide="sheet" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <h3 class="text-base font-bold text-mel-brown">WhatsApp da Loja &amp; Planilha Google</h3>
+                  <p class="text-xs text-mel-muted">Informe o número de WhatsApp que vai receber os pedidos.</p>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-medium text-mel-brown mb-1">Número WhatsApp da Loja (55 + DDD + Número)</label>
+                <input
+                  type="text"
+                  id="cfg-whatsapp-number"
+                  placeholder="5517999999999"
+                  class="w-full bg-mel-surface border border-mel-border rounded-xl px-3.5 py-2.5 text-sm text-mel-brown outline-none focus:border-mel-gold"
+                />
+              </div>
+
+              <div>
+                <label class="block text-xs font-medium text-mel-brown mb-1">Link da Planilha Google ou Excel (Opcional)</label>
+                <input
+                  type="url"
+                  id="cfg-sheets-webhook"
+                  oninput="detectSpreadsheetLinkType(this.value)"
+                  placeholder="Cole aqui o link do Google Planilhas (docs.google.com/spreadsheets/...) ou Apps Script"
+                  class="w-full bg-mel-surface border border-mel-border rounded-xl px-3.5 py-2.5 text-sm text-mel-brown outline-none focus:border-mel-gold"
+                />
+                <div id="sheets-link-detector" class="mt-2 p-2.5 rounded-xl bg-mel-surface border border-mel-border text-[11px] text-mel-muted">
+                  Cole qualquer link do Google Planilhas ou Excel acima para reconhecimento automático.
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2.5 pt-2">
+                <button onclick="saveIntegrationsConfig()" class="px-4 py-2.5 rounded-xl bg-mel-brown text-white text-xs font-medium hover:bg-mel-brownMid transition-colors">
+                  Salvar Configurações
+                </button>
+                <button onclick="testGoogleSheetsWebhook()" class="px-4 py-2.5 rounded-xl border border-mel-gold/60 bg-mel-goldPale/60 text-mel-brown text-xs font-semibold hover:bg-mel-gold/20 transition-colors">
+                  Testar Planilha
+                </button>
+                <button onclick="exportCatalogCSV()" class="px-4 py-2.5 rounded-xl border border-mel-border bg-white text-mel-brown text-xs font-semibold hover:border-mel-gold transition-colors">
+                  Exportar Excel (.CSV)
+                </button>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-mel-border p-5 sm:p-6 shadow-card space-y-4">
+              <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-mel-brown text-mel-goldLight flex items-center justify-center">
+                  <i data-lucide="database" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <h3 class="text-base font-bold text-mel-brown">Banco de Dados Online (Supabase)</h3>
+                  <p class="text-xs text-mel-muted">Opcional: conecte seu projeto Supabase para sincronizar entre dispositivos.</p>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-medium text-mel-brown mb-1">Supabase URL</label>
+                <input
+                  type="url"
+                  id="cfg-supabase-url"
+                  placeholder="https://seu-projeto.supabase.co"
+                  class="w-full bg-mel-surface border border-mel-border rounded-xl px-3.5 py-2.5 text-sm text-mel-brown outline-none focus:border-mel-gold"
+                />
+              </div>
+
+              <div>
+                <label class="block text-xs font-medium text-mel-brown mb-1">Supabase Anon Key</label>
+                <input
+                  type="text"
+                  id="cfg-supabase-anon"
+                  placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6..."
+                  class="w-full bg-mel-surface border border-mel-border rounded-xl px-3.5 py-2.5 text-sm text-mel-brown outline-none focus:border-mel-gold"
+                />
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2.5 pt-2">
+                <button onclick="saveIntegrationsConfig()" class="px-4 py-2.5 rounded-xl bg-mel-brown text-white text-xs font-medium hover:bg-mel-brownMid transition-colors">
+                  Conectar &amp; Salvar
+                </button>
+                <button onclick="syncFromSupabase()" class="px-4 py-2.5 rounded-xl border border-mel-border bg-white text-mel-brown text-xs font-medium hover:bg-mel-surface transition-colors">
+                  Sincronizar Catálogo
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ABA E: BACKUP & RECUPERAÇÃO -->
+        <div id="admin-tab-backup" class="hidden">
+          <div class="bg-white rounded-2xl border border-mel-border p-5 sm:p-6 shadow-card space-y-6">
+            <div>
+              <h2 class="text-base sm:text-lg font-bold text-mel-brown">Salvar Cópia de Segurança</h2>
+              <p class="text-xs sm:text-sm text-mel-muted mt-1">
+                Baixe uma planilha com todos os seus perfumes e estoque ou salve um arquivo de segurança.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div class="p-5 rounded-2xl bg-mel-surface border border-mel-border flex flex-col justify-between gap-4">
+                <div>
+                  <i data-lucide="file-json" class="w-6 h-6 text-mel-gold mb-2"></i>
+                  <h3 class="text-sm font-bold text-mel-brown">Salvar Backup Completo</h3>
+                  <p class="text-xs text-mel-muted mt-1">Salva todos os perfumes, estoque, custos e pedidos em um arquivo seguro.</p>
+                </div>
+                <button onclick="exportBackupJSON()" class="w-full py-2.5 rounded-xl bg-mel-brown text-white text-xs font-medium hover:bg-mel-brownMid transition-colors">
+                  Baixar Backup
+                </button>
+              </div>
+
+              <div class="p-5 rounded-2xl bg-mel-surface border border-mel-border flex flex-col justify-between gap-4">
+                <div>
+                  <i data-lucide="file-spreadsheet" class="w-6 h-6 text-mel-gold mb-2"></i>
+                  <h3 class="text-sm font-bold text-mel-brown">Baixar Planilha Excel (.CSV)</h3>
+                  <p class="text-xs text-mel-muted mt-1">Gera uma tabela com estoque e preços para abrir no Excel.</p>
+                </div>
+                <button onclick="exportCatalogCSV()" class="w-full py-2.5 rounded-xl bg-white border border-mel-border text-mel-brown text-xs font-semibold hover:border-mel-gold transition-colors">
+                  Baixar Planilha
+                </button>
+              </div>
+
+              <div class="p-5 rounded-2xl bg-mel-surface border border-mel-border flex flex-col justify-between gap-4">
+                <div>
+                  <i data-lucide="upload-cloud" class="w-6 h-6 text-mel-gold mb-2"></i>
+                  <h3 class="text-sm font-bold text-mel-brown">Restaurar Cópia Salva</h3>
+                  <p class="text-xs text-mel-muted mt-1">Recupere seus perfumes a partir de um arquivo salvo anteriormente.</p>
+                </div>
+                <label class="w-full py-2.5 rounded-xl bg-mel-goldPale border border-mel-gold/50 text-mel-brown text-xs font-semibold text-center cursor-pointer hover:bg-mel-gold/20 transition-colors">
+                  Escolher Arquivo
+                  <input type="file" accept=".json" onchange="importBackupJSON(event)" class="hidden" />
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       RODAPÉ EM MARROM PROFUNDO COM ACENTOS DOURADOS
+  ====================================================================== -->
+  <footer class="bg-mel-brown text-[#EFE8E2] border-t border-mel-gold/30 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-11 grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div>
+        <div class="flex items-baseline gap-1.5">
+          <span class="font-serif text-2xl font-bold text-white">Mel</span>
+          <span class="text-xs font-semibold tracking-[0.22em] uppercase text-mel-goldLight">Imports</span>
+        </div>
+        <p class="text-xs text-[#C8BBB3] mt-3 leading-relaxed max-w-xs">
+          Perfumaria importada selecionada com sofisticação, autenticidade garantida e atendimento consultivo via WhatsApp.
+        </p>
+      </div>
+
+      <div>
+        <h4 class="text-xs font-bold uppercase tracking-wider text-mel-goldLight mb-3">Navegação</h4>
+        <ul class="space-y-2 text-xs text-[#D7CBC3]">
+          <li><button onclick="filterCatalogHierarchy('all', 'Feminino')" class="hover:text-mel-goldLight transition-colors">Perfumes Femininos</button></li>
+          <li><button onclick="filterCatalogHierarchy('all', 'Masculino')" class="hover:text-mel-goldLight transition-colors">Perfumes Masculinos</button></li>
+          <li><button onclick="filterCatalogHierarchy('Árabe', 'all')" class="hover:text-mel-goldLight transition-colors">Perfumes Árabes</button></li>
+          <li><button onclick="filterCatalogHierarchy('Importado', 'all')" class="hover:text-mel-goldLight transition-colors">Perfumes Importados</button></li>
+          <li><button onclick="navigateToBrands()" class="hover:text-mel-goldLight transition-colors">Marcas Disponíveis</button></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="text-xs font-bold uppercase tracking-wider text-mel-goldLight mb-3">Atendimento</h4>
+        <p class="text-xs text-[#D7CBC3] leading-relaxed">
+          Pedidos realizados diretamente pelo catálogo com envio imediato para nosso WhatsApp oficial.
+        </p>
+        <button onclick="navigateTo('admin')" class="mt-3.5 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-mel-gold/30 text-xs font-medium text-white transition-colors">
+          <i data-lucide="lock" class="w-3.5 h-3.5 text-mel-goldLight"></i>
+          <span>Acesso Administrativo</span>
+        </button>
+      </div>
+    </div>
+    <div class="border-t border-white/10 py-4 text-center text-[11px] text-[#B5A79E]">
+      © 2026 Mel Imports — Perfumes Importados. Todos os direitos reservados.
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       BARRA DE NAVEGAÇÃO INFERIOR MOBILE COM VIDRO APPLE
+  ====================================================================== -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-50 apple-glass border-t border-mel-brown/15 shadow-navBottom mobile-bottom-nav" aria-label="Navegação Mobile">
+    <div class="grid grid-cols-5 items-end h-16 px-1">
+      <button onclick="navigateTo('home')" data-mobile-nav="home" class="mobile-nav-btn flex flex-col items-center justify-center py-2 text-mel-brown">
+        <i data-lucide="home" class="w-5 h-5"></i>
+        <span class="text-[10px] font-medium mt-1">Início</span>
+      </button>
+
+      <button onclick="filterCatalogHierarchy('all', 'all')" data-mobile-nav="catalog" class="mobile-nav-btn flex flex-col items-center justify-center py-2 text-mel-muted">
+        <i data-lucide="sparkles" class="w-5 h-5"></i>
+        <span class="text-[10px] font-medium mt-1">Catálogo</span>
+      </button>
+
+      <div class="flex flex-col items-center justify-center relative -top-3">
+        <button
+          onclick="toggleCartDrawer(true)"
+          class="w-[52px] h-[52px] rounded-full bg-mel-brown text-white border-2 border-mel-gold shadow-lg flex items-center justify-center relative active:scale-95 transition-transform"
+          aria-label="Abrir Sacola"
+        >
+          <i data-lucide="shopping-bag" class="w-5 h-5 text-mel-goldLight"></i>
+          <span id="mobile-cart-badge" class="absolute -top-1 -right-1 min-w-[19px] h-[19px] px-1 rounded-full bg-mel-gold text-white text-[10px] font-bold flex items-center justify-center border border-white">0</span>
+        </button>
+        <span class="text-[10px] font-semibold text-mel-brown mt-1">Carrinho</span>
+      </div>
+
+      <button onclick="openFavoritesView()" data-mobile-nav="favorites" class="mobile-nav-btn flex flex-col items-center justify-center py-2 text-mel-muted relative">
+        <div class="relative">
+          <i data-lucide="heart" class="w-5 h-5"></i>
+          <span id="mobile-fav-badge" class="hidden absolute -top-1 -right-2 min-w-[15px] h-[15px] px-1 rounded-full bg-mel-gold text-white text-[9px] font-bold flex items-center justify-center">0</span>
+        </div>
+        <span class="text-[10px] font-medium mt-1">Favoritos</span>
+      </button>
+
+      <button onclick="navigateTo('admin')" data-mobile-nav="admin" class="mobile-nav-btn flex flex-col items-center justify-center py-2 text-mel-muted">
+        <i data-lucide="user" class="w-5 h-5"></i>
+        <span class="text-[10px] font-medium mt-1">Conta</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- =====================================================================
+       MODAL DE DETALHES DO PERFUME (COM ESTOQUE EM TEMPO REAL)
+  ====================================================================== -->
+  <div id="product-detail-modal" onclick="if(event.target===this) closeProductDetailModal()" class="hidden fixed inset-0 z-[70] bg-mel-brown/55 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+    <div class="apple-glass bg-white/95 rounded-3xl max-w-3xl w-full shadow-2xl overflow-hidden animate-fade-up my-auto">
+      <div class="flex items-center justify-between px-6 py-4 bg-mel-brown text-white">
+        <span class="text-xs font-semibold uppercase tracking-[0.18em] text-mel-goldLight" id="modal-detail-brand">Marca</span>
+        <button onclick="closeProductDetailModal()" class="p-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors" aria-label="Fechar">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 p-6 bg-white/90">
+        <div class="aspect-square rounded-2xl bg-mel-surface border border-mel-border overflow-hidden relative flex items-center justify-center">
+          <img id="modal-detail-img" src="" alt="" class="w-full h-full object-cover" />
+          <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
+            <span id="modal-detail-category" class="px-3 py-1 rounded-full apple-glass-badge text-[11px] font-semibold text-mel-brown">
+              Árabe
+            </span>
+            <span id="modal-detail-gender" class="px-3 py-1 rounded-full bg-mel-brown/90 text-[11px] font-semibold text-mel-goldLight">
+              Feminino
+            </span>
+          </div>
+        </div>
+
+        <div class="flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex items-start justify-between gap-2">
+              <h2 id="modal-detail-name" class="text-xl sm:text-2xl font-bold text-mel-brown leading-snug">Nome do Perfume</h2>
+              <button id="modal-detail-fav-btn" class="p-2.5 rounded-full border border-mel-border hover:border-mel-gold bg-white text-mel-brown transition-colors shrink-0" title="Favoritar">
+                <i data-lucide="heart" class="w-5 h-5"></i>
+              </button>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5 mt-2">
+              <span id="modal-detail-volume" class="px-2.5 py-0.5 rounded-md bg-mel-brown/5 text-xs font-semibold text-mel-brown border border-mel-brown/15">100 ml</span>
+              <span id="modal-detail-stock-badge" class="text-xs font-medium flex items-center gap-1"></span>
+            </div>
+
+            <div class="mt-4">
+              <span class="text-[11px] text-mel-muted block">Valor</span>
+              <p id="modal-detail-price" class="text-2xl sm:text-3xl font-bold text-mel-brown">R$ 0,00</p>
+            </div>
+
+            <p id="modal-detail-desc" class="text-xs sm:text-sm text-mel-muted mt-4 leading-relaxed"></p>
+
+            <div class="mt-5 p-4 rounded-2xl apple-glass-warm space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-mel-brown">Pirâmide Olfativa</span>
+                <span id="modal-detail-family" class="text-[11px] font-semibold text-mel-gold"></span>
+              </div>
+              <div class="grid grid-cols-1 gap-1.5 text-xs">
+                <p><strong class="text-mel-brown">Notas de Topo:</strong> <span id="modal-detail-top" class="text-mel-muted"></span></p>
+                <p><strong class="text-mel-brown">Notas de Coração:</strong> <span id="modal-detail-heart" class="text-mel-muted"></span></p>
+                <p><strong class="text-mel-brown">Notas de Fundo:</strong> <span id="modal-detail-base" class="text-mel-muted"></span></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-2">
+            <button
+              id="modal-detail-add-btn"
+              class="w-full py-3.5 rounded-xl bg-mel-brown hover:bg-mel-brownMid text-white text-sm font-semibold shadow-soft transition-all flex items-center justify-center gap-2 border border-mel-gold/30"
+            >
+              <i data-lucide="shopping-bag" class="w-4 h-4 text-mel-goldLight"></i>
+              <span>Adicionar à Sacola</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       SACOLA / CARRINHO LATERAL COM VIDRO APPLE
+  ====================================================================== -->
+  <div id="cart-drawer-backdrop" onclick="toggleCartDrawer(false)" class="hidden fixed inset-0 z-[75] bg-mel-brown/50 backdrop-blur-sm transition-opacity"></div>
+
+  <aside id="cart-drawer" class="fixed top-0 right-0 bottom-0 z-[80] w-full max-w-md apple-glass bg-white/95 shadow-2xl border-l border-mel-border transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="px-5 py-4 bg-mel-brown text-white flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <i data-lucide="shopping-bag" class="w-5 h-5 text-mel-goldLight"></i>
+        <h2 class="text-base font-bold text-white">Sua Sacola Mel Imports</h2>
+      </div>
+      <button onclick="toggleCartDrawer(false)" class="p-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+    </div>
+
+    <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 space-y-3.5 bg-white/75"></div>
+
+    <div id="cart-checkout-footer" class="border-t border-mel-border apple-glass-warm p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <span class="text-xs font-medium text-mel-muted">Valor Total Estimado</span>
+        <span id="cart-total-value" class="text-xl font-bold text-mel-brown">R$ 0,00</span>
+      </div>
+
+      <div class="space-y-2.5">
+        <div>
+          <label class="block text-[11px] font-semibold text-mel-brown mb-1">Seu Nome *</label>
+          <input
+            type="text"
+            id="checkout-customer-name"
+            placeholder="Digite seu nome completo"
+            class="w-full bg-white border border-mel-border rounded-xl px-3.5 py-2 text-xs sm:text-sm text-mel-brown outline-none focus:border-mel-gold"
+          />
+        </div>
+        <div>
+          <label class="block text-[11px] font-semibold text-mel-brown mb-1">Seu WhatsApp *</label>
+          <input
+            type="tel"
+            id="checkout-customer-phone"
+            placeholder="(17) 99999-9999"
+            oninput="maskPhoneInput(this)"
+            maxlength="15"
+            class="w-full bg-white border border-mel-border rounded-xl px-3.5 py-2 text-xs sm:text-sm text-mel-brown outline-none focus:border-mel-gold"
+          />
+        </div>
+      </div>
+
+      <button
+        onclick="finalizeOrderWhatsApp()"
+        id="btn-finalize-whatsapp"
+        class="w-full py-3.5 rounded-xl bg-mel-brown hover:bg-mel-brownMid text-white text-xs sm:text-sm font-semibold shadow-soft transition-all flex items-center justify-center gap-2 border border-mel-gold/40"
+      >
+        <i data-lucide="message-circle" class="w-4 h-4 text-mel-goldLight"></i>
+        <span>Finalizar Pedido pelo WhatsApp</span>
+      </button>
+      <p class="text-[10.5px] text-mel-muted text-center">
+        Nenhum pagamento é cobrado no site. Você será direcionado para o WhatsApp oficial da Mel Imports.
+      </p>
+    </div>
+  </aside>
+
+  <!-- =====================================================================
+       MODAL ADMINISTRATIVO: CADASTRAR / EDITAR PERFUME (COM CONTROLE DE ESTOQUE)
+  ====================================================================== -->
+  <div id="admin-product-modal" onclick="if(event.target===this) closeProductFormModal()" class="hidden fixed inset-0 z-[85] bg-mel-brown/55 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-2xl w-full border border-mel-border shadow-2xl overflow-hidden my-auto animate-fade-up">
+      <div class="px-6 py-4 bg-mel-brown text-white flex items-center justify-between">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-widest text-mel-goldLight">Cadastro Fácil</span>
+          <h3 id="admin-form-modal-title" class="text-lg font-bold text-white">Cadastrar Novo Perfume</h3>
+        </div>
+        <button onclick="closeProductFormModal()" class="p-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form id="admin-product-form" onsubmit="saveProductFromForm(event)" class="p-6 space-y-4 max-h-[82vh] overflow-y-auto">
+        <input type="hidden" id="prod-form-id" />
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+          <div>
+            <label class="block text-xs font-medium text-mel-brown mb-1">Código *</label>
+            <input type="text" id="prod-form-code" required placeholder="Ex: MEL-015" class="w-full bg-mel-surface border border-mel-border rounded-xl px-3 py-2 text-xs sm:text-sm text-mel-brown focus:bg-white focus:border-mel-gold outline-none" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-medium text-mel-brown mb-1">Nome do Perfume *</label>
+            <input type="text" id="prod-form-name" required placeholder="Ex: Club de Nuit Milestone" class="w-full bg-mel-surface border border-mel-border rounded-xl px-3 py-2 text-xs sm:text-sm text-mel-brown focus:bg-white focus:border-mel-gold outline-none" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+          <div>
+            <label class="block text-xs font-medium text-mel-brown mb-1">Marca *</label>
+            <input type="text" id="prod-form-brand" required placeholder="Ex: Lattafa, Armaf..." class="w-full bg-mel-surface border border-mel-border rounded-xl px-3 py-2 text-xs sm:text-sm text-mel-brown focus:bg-white focus:border-mel-gold outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-mel-brown mb-1">Tamanho / Volume *</label>
+            <input type="text" id="prod-form-volume" required placeholder="Ex: 100 ml" class="w-full bg-mel-surface border border-mel-border rounded-xl px-3 py-2 text-xs sm:text-sm text-mel-brown focus:bg-white focus:border-mel-gold outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-mel-brown mb-1">Qtd. em Estoque *</label>
+            <input type="number" min="0" step="1" id="prod-form-stock" required value="5" class="w-full bg-mel-goldPale border border-mel-gold/50 rounded-xl px-3 py-2 text-xs sm:text-sm font-bold text-mel-brown focus:bg-white focus:border-mel-gold outline-none" />
+          </div>
+        </div>
+
+        <!-- CLASSIFICAÇÃO DUPLA: TIPO/ORIGEM + SEXO/PÚBLICO (FEMININO OU MASCULINO) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 p-3.5 rounded-2xl bg-mel-surface border border-mel-border">
+          <div>
+            <label class="block text-xs font-bold text-mel-brown mb-1">1. Tipo / Categoria *</label>
+            <select id="prod-form-category" class="w-full bg-white border border-mel-border rounded-xl px-3 py-2.5 text-xs sm:text-sm font-medium text-mel-brown focus:border-mel-gold outline-none">
+              <option value="Árabe">🕌 Árabe</option>
+              <option value="Importado">✈️ Importado</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-mel-brown mb-1">2. Público Principal *</label>
+            <select id="prod-form-gender" class="w-full bg-white border border-mel-border rounded-xl px-3 py-2.5 text-xs sm:text-sm font-medium text-mel-brown focus:border-mel-gold outline-none">
+              <option value="Feminino">👩🏻 Feminino</option>
+              <option value="Masculino">👨🏻 Masculino</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="p-3.5 sm:p-4 rounded-2xl bg-mel-surface border border-dashed border-mel-gold/70 space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="space-y-1.5 flex-1">
+              <label class="block text-xs font-bold text-mel-brown">Foto do Perfume (Enviar direto do Celular ou PC) *</label>
+              <div class="p-2.5 rounded-xl bg-white border border-mel-border text-[11px] text-mel-muted space-y-1">
+                <p class="font-semibold text-mel-brown">📐 Recomendações de Resolução:</p>
+                <p>• <strong>Ideal:</strong> 1000 × 1000 px (1:1 quadrada) ou 1080 × 1350 px (4:5 vertical).</p>
+                <p>• <strong>Mínima:</strong> 600 × 600 px • JPG, PNG ou WEBP (otimizada automaticamente ao enviar).</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 pt-1">
+                <label for="prod-form-image-file" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-mel-brown text-white text-xs font-semibold cursor-pointer hover:bg-mel-brownMid transition-colors active:scale-95">
+                  <i data-lucide="camera" class="w-3.5 h-3.5 text-mel-goldLight"></i>
+                  <span>Escolher ou Tirar Foto</span>
+                </label>
+                <input type="file" id="prod-form-image-file" accept="image/*" onchange="handleProductImageFileUpload(event)" class="hidden" />
+                <button type="button" onclick="clearProductImageUpload()" class="px-3 py-2 rounded-xl bg-white border border-mel-border text-mel-muted text-xs font-medium hover:text-mel-brown">
+                  Limpar Foto
+                </button>
+              </div>
+              <input type="hidden" id="prod-form-image" required />
+            </div>
+
+            <div class="w-full sm:w-28 h-28 rounded-xl bg-white border border-mel-border flex items-center justify-center overflow-hidden shrink-0">
+              <img id="prod-form-image-preview" src="" alt="Prévia" class="w-full h-full object-cover hidden" />
+              <span id="prod-form-image-placeholder" class="text-[11px] text-mel-muted text-center px-2">Sem foto</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-mel-goldPale/60 border border-mel-gold/40 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-mel-brown flex items-center gap-1.5">
+              <i data-lucide="lock" class="w-3.5 h-3.5 text-mel-gold"></i>
+              Preços (Custo e Mínimo só você vê)
+            </span>
+            <span id="form-margin-preview" class="text-xs font-bold text-emerald-700">Lucro: R$ 0,00</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-[11px] font-semibold text-mel-brown mb-1">Quanto você pagou (R$) *</label>
+              <input type="number" step="0.01" min="0" id="prod-form-cost" required oninput="updateFormMarginPreview()" class="w-full bg-white border border-mel-border rounded-xl px-3 py-2 text-xs sm:text-sm text-mel-brown outline-none focus:border-mel-gold" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-mel-brown mb-1">Preço de Venda na Loja (R$) *</label>
+              <input type="number" step="0.01" min="0" id="prod-form-price" required oninput="updateFormMarginPreview()" class="w-full bg-white border border-mel-border rounded-xl px-3 py-2 text-xs sm:text-sm text-mel-brown outline-none focus:border-mel-gold" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-mel-brown mb-1">Menor Preço com Desconto (R$) *</label>
+              <input type="number" step="0.01" min="0" id="prod-form-minprice" required oninput="updateFormMarginPreview()" class="w-full bg-white border border-mel-border rounded-xl px-3 py-2 text-xs sm:text-sm text-mel-brown outline-none focus:border-mel-gold" />
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-mel-brown mb-1">Descrição do Cheiro (Para encantar o cliente)</label>
+          <textarea id="prod-form-desc" rows="2" placeholder="Descreva como é o cheiro e fixação do perfume..." class="w-full bg-mel-surface border border-mel-border rounded-xl px-3 py-2 text-xs sm:text-sm text-mel-brown focus:bg-white focus:border-mel-gold outline-none"></textarea>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-mel-brown mb-1">Família Olfativa</label>
+            <input type="text" id="prod-form-family" placeholder="Ex: Oriental Floral" class="w-full bg-mel-surface border border-mel-border rounded-xl px-3 py-2 text-xs sm:text-sm text-mel-brown outline-none focus:border-mel-gold" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-mel-brown mb-1">Notas de Topo (Saída)</label>
+            <input type="text" id="prod-form-top" placeholder="Ex: Bergamota, Lavanda" class="w-full bg-mel-surface border border-mel-border rounded-xl px-3 py-2 text-xs sm:text-sm text-mel-brown outline-none focus:border-mel-gold" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-mel-brown mb-1">Notas de Coração (Corpo)</label>
+            <input type="text" id="prod-form-heart" placeholder="Ex: Jasmim, Flor de Laranjeira" class="w-full bg-mel-surface border border-mel-border rounded-xl px-3 py-2 text-xs sm:text-sm text-mel-brown outline-none focus:border-mel-gold" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-mel-brown mb-1">Notas de Fundo (Fixação)</label>
+            <input type="text" id="prod-form-base" placeholder="Ex: Baunilha, Âmbar" class="w-full bg-mel-surface border border-mel-border rounded-xl px-3 py-2 text-xs sm:text-sm text-mel-brown outline-none focus:border-mel-gold" />
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-5 pt-1">
+          <label class="inline-flex items-center gap-2 text-xs font-medium text-mel-brown cursor-pointer">
+            <input type="checkbox" id="prod-form-featured" class="rounded text-mel-brown focus:ring-mel-gold" />
+            <span>Mostrar nos Destaques</span>
+          </label>
+          <label class="inline-flex items-center gap-2 text-xs font-medium text-mel-brown cursor-pointer">
+            <input type="checkbox" id="prod-form-bestseller" class="rounded text-mel-brown focus:ring-mel-gold" />
+            <span>Mais Vendido</span>
+          </label>
+          <label class="inline-flex items-center gap-2 text-xs font-medium text-mel-brown cursor-pointer">
+            <input type="checkbox" id="prod-form-available" checked class="rounded text-mel-brown focus:ring-mel-gold" />
+            <span>Ativo na Vitrine</span>
+          </label>
+        </div>
+
+        <div class="flex items-center justify-end gap-2.5 pt-4 border-t border-mel-border">
+          <button type="button" onclick="closeProductFormModal()" class="px-4 py-2.5 rounded-xl border border-mel-border text-xs font-medium text-mel-muted hover:text-mel-brown">
+            Cancelar
+          </button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-mel-brown hover:bg-mel-brownMid text-white text-xs sm:text-sm font-semibold transition-colors">
+            Salvar Perfume
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       CONFIGURAÇÕES DO SUPABASE & WHATSAPP (EDITE O ARQUIVO config.js)
+  ====================================================================== -->
+  <script src="config.js"></script>
+
+  <!-- =====================================================================
+       SCRIPT PRINCIPAL DA APLICAÇÃO MEL IMPORTS
+  ====================================================================== -->
+  <script>
+    const STORAGE_KEYS = {
+      PRODUCTS: 'mel_imports_products_v3',
+      CART: 'mel_imports_cart_v3',
+      FAVORITES: 'mel_imports_favs_v3',
+      ORDERS: 'mel_imports_orders_v3',
+      CONFIG: 'mel_imports_config_v3',
+      ADMIN_SESSION: 'mel_imports_admin_session_v3',
+    };
+
+    // Catálogo inicial com divisão clara entre Feminino e Masculino + Controle de Estoque
+    // Club de Nuit Milestone -> puxado para o Masculino (fresco amadeirado marinho)
+    // Ameerati -> puxado para o Feminino/compartilhável luminoso ou Masculino (aqui dividido equilibradamente: Milestone Masculino, Ameerati Masculino/Aromático e Musamam/Qimmah/Atheeri/Haya Femininos)
+    const DEFAULT_PRODUCTS = [
+      {
+        id: 'prod-1',
+        code: 'MEL-001',
+        name: 'Club de Nuit Milestone Eau de Parfum',
+        brand: 'Armaf',
+        category: 'Árabe',
+        gender: 'Masculino',
+        stock: 6,
+        volume: '105 ml',
+        costPrice: 195.00,
+        price: 369.00,
+        minPrice: 320.00,
+        image: 'https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=700&q=80',
+        description: 'Fragrância fresca, marinha e sofisticada, com toque frutado luminoso e fundo amadeirado almiscarado de excelente fixação para dias quentes e ocasiões elegantes.',
+        family: 'Amadeirado Floral Almiscarado',
+        topNotes: 'Notas Oceânicas, Frutas Vermelhas, Bergamota',
+        heartNotes: 'Violeta, Madeiras Brancas, Sândalo',
+        baseNotes: 'Almíscar, Ambroxan, Vetiver',
+        featured: true,
+        bestseller: true,
+        available: true,
+      },
+      {
+        id: 'prod-2',
+        code: 'MEL-002',
+        name: 'Ameerati Eau de Parfum',
+        brand: 'Al Wataniah',
+        category: 'Árabe',
+        gender: 'Masculino',
+        stock: 4,
+        volume: '100 ml',
+        costPrice: 155.00,
+        price: 299.00,
+        minPrice: 259.00,
+        image: 'https://images.unsplash.com/photo-1587017539504-67cfbddac569?auto=format&fit=crop&w=700&q=80',
+        description: 'Perfume árabe equilibrado e versátil, que combina frescor cítrico e herbal com um corpo amadeirado limpo e levemente especiado.',
+        family: 'Aromático Especiado Amadeirado',
+        topNotes: 'Notas Verdes, Cítricos, Almíscar',
+        heartNotes: 'Notas Herbais, Notas Amadeiradas',
+        baseNotes: 'Notas Atalcadas, Notas Especiadas',
+        featured: false,
+        bestseller: true,
+        available: true,
+      },
+      {
+        id: 'prod-3',
+        code: 'MEL-003',
+        name: 'Musamam White Intense Eau de Parfum',
+        brand: 'Lattafa Perfumes',
+        category: 'Árabe',
+        gender: 'Feminino',
+        stock: 5,
+        volume: '100 ml',
+        costPrice: 225.00,
+        price: 419.00,
+        minPrice: 369.00,
+        image: 'https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=700&q=80',
+        description: 'Fragrância envolvente, cremosa e luxuosa, que une especiarias suaves e cítricos luminosos a um coração tropical de coco e ylang-ylang sobre base amadeirada de sândalo.',
+        family: 'Floral Amadeirado Almiscarado',
+        topNotes: 'Bergamota, Laranja, Especiarias',
+        heartNotes: 'Coco, Ylang Ylang, Ambroxan, Mahonial',
+        baseNotes: 'Sândalo, Almíscar, Benjoim',
+        featured: true,
+        bestseller: true,
+        available: true,
+      },
+      {
+        id: 'prod-4',
+        code: 'MEL-004',
+        name: 'Qimmah for Women Eau de Parfum',
+        brand: 'Lattafa Perfumes',
+        category: 'Árabe',
+        gender: 'Feminino',
+        stock: 8,
+        volume: '100 ml',
+        costPrice: 165.00,
+        price: 319.00,
+        minPrice: 279.00,
+        image: 'https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=700&q=80',
+        description: 'Fragrância feminina intensa, sedutora e marcante, com abertura envolvente de café e amêndoa que evolui para flores brancas cremosas e fundo doce de baunilha e cacau.',
+        family: 'Oriental Floral',
+        topNotes: 'Amêndoa, Café',
+        heartNotes: 'Tuberosa, Jasmim, Fava Tonka',
+        baseNotes: 'Baunilha, Cacau, Sândalo',
+        featured: true,
+        bestseller: false,
+        available: true,
+      },
+      {
+        id: 'prod-5',
+        code: 'MEL-005',
+        name: 'Atheeri Eau de Parfum',
+        brand: 'Lattafa Perfumes',
+        category: 'Árabe',
+        gender: 'Feminino',
+        stock: 3,
+        volume: '100 ml',
+        costPrice: 210.00,
+        price: 389.00,
+        minPrice: 340.00,
+        image: 'https://images.unsplash.com/photo-1595425970377-c9703cf48b6d?auto=format&fit=crop&w=700&q=80',
+        description: 'Perfume feminino sofisticado e radiante, combinando o frescor delicado da flor de maracujá com um buquê floral de orquídea e jasmim sobre fundo quente de baunilha e âmbar.',
+        family: 'Oriental Floral Gourmet',
+        topNotes: 'Flor de Maracujá, Gotas de Orvalho',
+        heartNotes: 'Orquídea, Jasmim',
+        baseNotes: 'Baunilha, Madeira de Âmbar',
+        featured: true,
+        bestseller: true,
+        available: true,
+      },
+      {
+        id: 'prod-6',
+        code: 'MEL-006',
+        name: 'Haya Eau de Parfum',
+        brand: 'Lattafa Perfumes',
+        category: 'Árabe',
+        gender: 'Feminino',
+        stock: 7,
+        volume: '100 ml',
+        costPrice: 175.00,
+        price: 339.00,
+        minPrice: 295.00,
+        image: 'https://images.unsplash.com/photo-1615634260167-c8cdede054de?auto=format&fit=crop&w=700&q=80',
+        description: 'Fragrância feminina alegre, efervescente e romântica, marcada pelo toque borbulhante de champanhe e morango com flores brancas e fundo cremoso de baunilha e âmbar.',
+        family: 'Floral Frutado Gourmet',
+        topNotes: 'Champanhe, Morango, Tangerina, Laranja Sanguínea, Rosa',
+        heartNotes: 'Gardênia, Jasmim, Orquídea Baunilha',
+        baseNotes: 'Âmbar, Sândalo, Castanha',
+        featured: false,
+        bestseller: false,
+        available: true,
+      },
+      {
+        id: 'prod-7',
+        code: 'MEL-007',
+        name: 'Silver Scent Eau de Toilette',
+        brand: 'Jacques Bogart',
+        category: 'Importado',
+        gender: 'Masculino',
+        stock: 10,
+        volume: '100 ml',
+        costPrice: 135.00,
+        price: 259.00,
+        minPrice: 220.00,
+        image: 'https://images.unsplash.com/photo-1523293182086-7651a899d37f?auto=format&fit=crop&w=700&q=80',
+        description: 'Clássico masculino intenso e marcante, famoso pela alta projeção e fixação, combinando frescor cítrico com especiarias aromáticas e fundo amadeirado adocicado.',
+        family: 'Oriental Amadeirado',
+        topNotes: 'Flor de Laranjeira, Limão Verdadeiro',
+        heartNotes: 'Alecrim, Noz-moscada, Coentro, Lavanda, Gerânio, Cardamomo',
+        baseNotes: 'Lichia, Fava Tonka, Madeira de Teca, Vetiver',
+        featured: false,
+        bestseller: true,
+        available: true,
+      },
+      {
+        id: 'prod-8',
+        code: 'MEL-008',
+        name: 'The Golden Secret Eau de Toilette',
+        brand: 'Antonio Banderas',
+        category: 'Importado',
+        gender: 'Masculino',
+        stock: 6,
+        volume: '100 ml',
+        costPrice: 125.00,
+        price: 239.00,
+        minPrice: 199.00,
+        image: 'https://images.unsplash.com/photo-1585386959984-a4155224a1ad?auto=format&fit=crop&w=700&q=80',
+        description: 'Fragrância masculina sedutora, moderna e envolvente, que mistura o frescor vibrante da maçã verde e hortelã com especiarias quentes e um toque sensual de couro e cedro.',
+        family: 'Aromático Especiado',
+        topNotes: 'Hortelã, Maçã Verde, Notas Verdes',
+        heartNotes: 'Pimenta, Noz-moscada, Cominho',
+        baseNotes: 'Almíscar, Cedro, Couro',
+        featured: false,
+        bestseller: false,
+        available: true,
+      },
+      {
+        id: 'prod-9',
+        code: 'MEL-009',
+        name: 'Libre Eau de Parfum',
+        brand: 'Yves Saint Laurent',
+        category: 'Importado',
+        gender: 'Feminino',
+        stock: 2,
+        volume: '90 ml',
+        costPrice: 430.00,
+        price: 689.00,
+        minPrice: 610.00,
+        image: 'https://images.unsplash.com/photo-1588405748880-12d1d2a59f75?auto=format&fit=crop&w=700&q=80',
+        description: 'Floral aromático icônico e empoderado, equilibrando a lavanda francesa com a sensualidade da flor de laranjeira do Marrocos e baunilha cremosa.',
+        family: 'Oriental Fougère Feminino',
+        topNotes: 'Lavanda, Tangerina, Groselha Preta',
+        heartNotes: 'Lavanda, Flor de Laranjeira, Jasmim',
+        baseNotes: 'Baunilha de Madagascar, Almíscar, Cedro',
+        featured: false,
+        bestseller: true,
+        available: true,
+      },
+    ];
+
+    let appState = {
+      products: [],
+      cart: [],
+      favorites: [],
+      orders: [],
+      config: {
+        whatsappNumber: (window.MEL_CONFIG && window.MEL_CONFIG.whatsappNumber) || '5517999999999',
+        sheetsWebhookUrl: (window.MEL_CONFIG && window.MEL_CONFIG.sheetsWebhookUrl) || '',
+        supabaseUrl: (window.MEL_CONFIG && window.MEL_CONFIG.supabaseUrl) || '',
+        supabaseAnonKey: (window.MEL_CONFIG && window.MEL_CONFIG.supabaseAnonKey) || '',
+        adminEmail: (window.MEL_CONFIG && window.MEL_CONFIG.adminEmail) || '',
+      },
+      adminSession: null,
+      currentView: 'home',
+      activeNavKey: 'home',
+      currentAdminTab: 'dashboard',
+      filters: {
+        search: '',
+        category: 'all', // Árabe | Importado | Nacional | all
+        gender: 'all',   // Feminino | Masculino | all
+        brand: 'all',
+        maxPrice: 10000, // Slider de R$ 0 a R$ 10.000
+        onlyFavorites: false,
+        sort: 'featured',
+      },
+    };
+
+    let supabaseClient = null;
+
+    window.addEventListener('DOMContentLoaded', async () => {
+      loadAppState();
+      initSupabaseClient();
+      await restoreSupabaseAuthAndData();
+      renderAllViews();
+      lucide.createIcons();
+    });
+
+    function loadAppState() {
+      try {
+        const savedProducts = JSON.parse(localStorage.getItem(STORAGE_KEYS.PRODUCTS));
+        appState.products = Array.isArray(savedProducts) && savedProducts.length > 0 ? savedProducts : [...DEFAULT_PRODUCTS];
+        // Garantir que todos tenham campo stock numérico
+        appState.products = appState.products.map((p) => ({
+          ...p,
+          stock: typeof p.stock === 'number' ? p.stock : 5,
+          gender: p.gender === 'Unissex' ? 'Masculino' : (p.gender || 'Feminino'),
+        }));
+        if (!savedProducts) saveProductsState();
+
+        appState.cart = JSON.parse(localStorage.getItem(STORAGE_KEYS.CART)) || [];
+        appState.favorites = JSON.parse(localStorage.getItem(STORAGE_KEYS.FAVORITES)) || [];
+        appState.orders = JSON.parse(localStorage.getItem(STORAGE_KEYS.ORDERS)) || [];
+
+        const savedConfig = JSON.parse(localStorage.getItem(STORAGE_KEYS.CONFIG));
+        if (savedConfig) {
+          appState.config = {
+            ...appState.config,
+            ...savedConfig,
+            supabaseUrl: (window.MEL_CONFIG && window.MEL_CONFIG.supabaseUrl) || savedConfig.supabaseUrl || '',
+            supabaseAnonKey: (window.MEL_CONFIG && window.MEL_CONFIG.supabaseAnonKey) || savedConfig.supabaseAnonKey || '',
+            adminEmail: (window.MEL_CONFIG && window.MEL_CONFIG.adminEmail) || savedConfig.adminEmail || '',
+            whatsappNumber: (window.MEL_CONFIG && window.MEL_CONFIG.whatsappNumber) || savedConfig.whatsappNumber || '5517999999999',
+          };
+        }
+
+        // Sessão administrativa é validada exclusivamente pelo Supabase Auth
+      } catch (err) {
+        console.error('Erro ao carregar dados locais:', err);
+        appState.products = [...DEFAULT_PRODUCTS];
+      }
+    }
+
+    function saveProductsState() {
+      localStorage.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify(appState.products));
+    }
+
+    function saveCartState() {
+      localStorage.setItem(STORAGE_KEYS.CART, JSON.stringify(appState.cart));
+      updateBadges();
+    }
+
+    function saveFavoritesState() {
+      localStorage.setItem(STORAGE_KEYS.FAVORITES, JSON.stringify(appState.favorites));
+      updateBadges();
+    }
+
+    function saveOrdersState() {
+      localStorage.setItem(STORAGE_KEYS.ORDERS, JSON.stringify(appState.orders));
+    }
+
+    function initSupabaseClient() {
+      const { supabaseUrl, supabaseAnonKey } = appState.config;
+      if (supabaseUrl && supabaseAnonKey && window.supabase) {
+        try {
+          supabaseClient = window.supabase.createClient(supabaseUrl, supabaseAnonKey);
+        } catch (e) {
+          console.warn('Supabase não pôde ser inicializado:', e);
+        }
+      }
+    }
+
+    function formatBRL(value) {
+      const num = Number(value) || 0;
+      return num.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+
+      const styles = {
+        success: 'apple-glass border-mel-gold text-mel-brown',
+        error: 'bg-red-50/95 backdrop-blur-md border-red-300 text-red-900',
+        info: 'apple-glass border-mel-border text-mel-brown',
+      };
+
+      const iconName = type === 'error' ? 'alert-circle' : type === 'info' ? 'info' : 'check-circle-2';
+      const iconColor = type === 'error' ? 'text-red-600' : 'text-mel-gold';
+
+      toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-2xl border shadow-lg animate-fade-up ${styles[type] || styles.success}`;
+      toast.innerHTML = `
+        <i data-lucide="${iconName}" class="w-4 h-4 ${iconColor} shrink-0"></i>
+        <span class="text-xs sm:text-sm font-medium leading-snug">${message}</span>
+      `;
+
+      container.appendChild(toast);
+      lucide.createIcons({ nodes: [toast] });
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(-6px)';
+        toast.style.transition = 'all 0.25s ease';
+        setTimeout(() => toast.remove(), 260);
+      }, 3200);
+    }
+
+    function maskPhoneInput(input) {
+      let v = input.value.replace(/\D/g, '');
+      if (v.length > 11) v = v.slice(0, 11);
+      if (v.length > 6) {
+        input.value = `(${v.slice(0, 2)}) ${v.slice(2, 7)}-${v.slice(7)}`;
+      } else if (v.length > 2) {
+        input.value = `(${v.slice(0, 2)}) ${v.slice(2)}`;
+      } else if (v.length > 0) {
+        input.value = `(${v}`;
+      }
+    }
+
+    /**
+     * =========================================================================
+     * MENU HAMBÚRGUER MOBILE & GAVETA DE FILTROS HIERÁRQUICOS
+     * =========================================================================
+     */
+    function toggleMobileMenu(open) {
+      const drawer = document.getElementById('mobile-menu-drawer');
+      const backdrop = document.getElementById('mobile-menu-backdrop');
+      if (open) {
+        backdrop.classList.remove('hidden');
+        drawer.classList.remove('-translate-x-full');
+      } else {
+        drawer.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+    }
+
+    function toggleMobileSubmenu(submenuId) {
+      const sub = document.getElementById(submenuId);
+      const icon = document.getElementById('icon-' + submenuId);
+      if (!sub) return;
+      const isHidden = sub.classList.contains('hidden');
+      sub.classList.toggle('hidden', !isHidden);
+      if (icon) {
+        icon.style.transform = isHidden ? 'rotate(180deg)' : 'rotate(0deg)';
+      }
+    }
+
+    function toggleCatalogFilterDrawer(open) {
+      const drawer = document.getElementById('catalog-filter-drawer');
+      const backdrop = document.getElementById('catalog-filter-backdrop');
+      if (open) {
+        syncTreeFilterButtonsUI();
+        backdrop.classList.remove('hidden');
+        drawer.classList.remove('translate-x-full');
+      } else {
+        drawer.classList.add('translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+      lucide.createIcons();
+    }
+
+    function selectDrawerHierarchy(category, gender) {
+      appState.filters.category = category;
+      appState.filters.gender = gender;
+      syncTreeFilterButtonsUI();
+      applyFilters();
+    }
+
+    function syncTreeFilterButtonsUI() {
+      const activeKey = `${appState.filters.category}-${appState.filters.gender}`;
+      document.querySelectorAll('.tree-filter-btn').forEach((btn) => {
+        const isSelected = btn.id === `tree-btn-${activeKey}`;
+        const icon = btn.querySelector('.check-icon');
+        if (isSelected) {
+          btn.classList.add('bg-mel-brown', 'text-white', 'border-mel-brown');
+          btn.classList.remove('bg-white', 'text-mel-brown', 'border-mel-border');
+          if (icon) icon.classList.remove('hidden');
+        } else {
+          btn.classList.remove('bg-mel-brown', 'text-white', 'border-mel-brown');
+          btn.classList.add('bg-white', 'text-mel-brown', 'border-mel-border');
+          if (icon) icon.classList.add('hidden');
+        }
+      });
+    }
+
+    function handlePriceSliderChange(val) {
+      const num = Number(val) || 0;
+      appState.filters.maxPrice = num;
+      const display = document.getElementById('price-slider-display');
+      if (display) {
+        display.textContent = num >= 10000 ? 'Até R$ 10.000 (Todos)' : `Até ${formatBRL(num)}`;
+      }
+      applyFilters();
+    }
+
+    function filterCatalogHierarchy(category = 'all', gender = 'all') {
+      appState.filters.category = category;
+      appState.filters.gender = gender;
+      appState.filters.brand = 'all';
+      appState.filters.onlyFavorites = false;
+
+      const brandSel = document.getElementById('filter-brand');
+      if (brandSel) brandSel.value = 'all';
+      updateFavFilterButtonUI();
+      syncTreeFilterButtonsUI();
+
+      let navKey = `${category}-${gender}`;
+      if (category === 'Árabe') navKey = 'Árabe';
+      if (category === 'Importado') navKey = 'Importado';
+
+      navigateTo('catalog', { customNavKey: navKey });
+    }
+
+    function updateDesktopNavHighlight(activeKey) {
+      appState.activeNavKey = activeKey;
+      document.querySelectorAll('.nav-cat-link').forEach((btn) => {
+        const isActive = btn.dataset.nav === activeKey;
+        if (isActive) {
+          btn.classList.add('text-mel-brown', 'border-mel-gold', 'font-semibold');
+          btn.classList.remove('text-mel-muted', 'border-transparent');
+        } else {
+          btn.classList.remove('text-mel-brown', 'border-mel-gold', 'font-semibold');
+          btn.classList.add('text-mel-muted', 'border-transparent');
+        }
+      });
+    }
+
+    function navigateTo(view, options = {}) {
+      const { skipScrollTop = false, customNavKey = null } = options;
+      appState.currentView = view;
+
+      document.getElementById('view-home').classList.toggle('hidden', view !== 'home');
+      document.getElementById('view-catalog').classList.toggle('hidden', view !== 'catalog');
+      document.getElementById('view-admin').classList.toggle('hidden', view !== 'admin');
+
+      if (customNavKey !== null) {
+        updateDesktopNavHighlight(customNavKey);
+      } else if (view === 'home') {
+        updateDesktopNavHighlight('home');
+      } else {
+        updateDesktopNavHighlight('');
+      }
+
+      document.querySelectorAll('.mobile-nav-btn').forEach((btn) => {
+        const target = btn.dataset.mobileNav;
+        const active =
+          (target === 'home' && view === 'home') ||
+          (target === 'catalog' && view === 'catalog' && !appState.filters.onlyFavorites) ||
+          (target === 'favorites' && view === 'catalog' && appState.filters.onlyFavorites) ||
+          (target === 'admin' && view === 'admin');
+
+        btn.classList.toggle('text-mel-brown', active);
+        btn.classList.toggle('font-semibold', active);
+        btn.classList.toggle('text-mel-muted', !active);
+      });
+
+      if (view === 'catalog') {
+        populateBrandFilter();
+        applyFilters();
+      } else if (view === 'admin') {
+        renderAdminView();
+      } else {
+        renderHomeSections();
+      }
+
+      if (!skipScrollTop) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      lucide.createIcons();
+    }
+
+    function navigateToBrands() {
+      navigateTo('home', { skipScrollTop: true, customNavKey: 'brands' });
+      requestAnimationFrame(() => {
+        const el = document.getElementById('home-brands-section');
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          el.classList.remove('brands-highlight');
+          void el.offsetWidth;
+          el.classList.add('brands-highlight');
+        }
+      });
+    }
+
+    function openFavoritesView() {
+      appState.filters.onlyFavorites = true;
+      appState.filters.category = 'all';
+      appState.filters.gender = 'all';
+      updateFavFilterButtonUI();
+      syncTreeFilterButtonsUI();
+      navigateTo('catalog', { customNavKey: '' });
+    }
+
+    function toggleMobileSearch(forceState) {
+      const bar = document.getElementById('mobile-search-bar');
+      const shouldShow = typeof forceState === 'boolean' ? forceState : bar.classList.contains('hidden');
+      bar.classList.toggle('hidden', !shouldShow);
+      if (shouldShow) {
+        document.getElementById('mobile-search-input').focus();
+      }
+    }
+
+    function handleGlobalSearch(query) {
+      syncSearchInputs(query);
+      if (query.trim().length > 0 && appState.currentView !== 'catalog') {
+        navigateTo('catalog');
+      } else if (appState.currentView === 'catalog') {
+        applyFilters();
+      }
+    }
+
+    function syncSearchInputs(value) {
+      appState.filters.search = value;
+      const dInput = document.getElementById('desktop-search-input');
+      const mInput = document.getElementById('mobile-search-input');
+      const cInput = document.getElementById('catalog-search-input');
+      const clearBtn = document.getElementById('desktop-search-clear');
+
+      if (dInput && dInput.value !== value) dInput.value = value;
+      if (mInput && mInput.value !== value) mInput.value = value;
+      if (cInput && cInput.value !== value) cInput.value = value;
+      if (clearBtn) clearBtn.classList.toggle('hidden', !value);
+
+      if (appState.currentView === 'catalog') {
+        applyFilters();
+      }
+    }
+
+    function clearGlobalSearch() {
+      syncSearchInputs('');
+    }
+
+    function renderAllViews() {
+      updateBadges();
+      renderHomeSections();
+      populateBrandFilter();
+      applyFilters();
+      renderCartDrawer();
+      updateAdminHeaderButton();
+    }
+
+    function updateBadges() {
+      const totalCartQty = appState.cart.reduce((sum, item) => sum + item.qty, 0);
+      const favCount = appState.favorites.length;
+
+      document.getElementById('desktop-cart-badge').textContent = totalCartQty;
+      document.getElementById('mobile-cart-badge').textContent = totalCartQty;
+
+      const dFav = document.getElementById('desktop-fav-badge');
+      const mFav = document.getElementById('mobile-fav-badge');
+      dFav.textContent = favCount;
+      mFav.textContent = favCount;
+      dFav.classList.toggle('hidden', favCount === 0);
+      mFav.classList.toggle('hidden', favCount === 0);
+    }
+
+    function getGenderBadgeStyle(gender) {
+      if (gender === 'Feminino') return 'bg-rose-50/95 text-rose-800 border-rose-200';
+      return 'bg-slate-100/95 text-slate-800 border-slate-300';
+    }
+
+    function createProductCardHTML(product) {
+      const isFav = appState.favorites.includes(product.id);
+      const gender = product.gender || 'Feminino';
+      const stock = typeof product.stock === 'number' ? product.stock : 0;
+      const isOutOfStock = stock <= 0;
+      const fallbackImg = `https://placehold.co/600x600/F7F5F3/2E1A12?text=${encodeURIComponent(product.brand)}`;
+
+      return `
+        <article class="group bg-white rounded-2xl border border-mel-border hover:border-mel-gold/70 shadow-card hover:shadow-cardHover transition-all duration-300 flex flex-col overflow-hidden ${isOutOfStock ? 'opacity-80' : ''}">
+          <div class="relative aspect-square bg-mel-surface overflow-hidden">
+            <img
+              src="${product.image}"
+              alt="${product.name} - ${product.brand}"
+              loading="lazy"
+              onerror="this.onerror=null;this.src='${fallbackImg}'"
+              onclick="openProductDetailModal('${product.id}')"
+              class="w-full h-full object-cover cursor-pointer group-hover:scale-105 transition-transform duration-500 ${isOutOfStock ? 'grayscale-[40%]' : ''}"
+            />
+
+            <!-- Selos: Tipo (Árabe/Importado) + Público (Feminino/Masculino) -->
+            <div class="absolute top-3 left-3 flex flex-col gap-1 pointer-events-none">
+              <span class="px-2.5 py-0.5 rounded-full apple-glass-badge text-[10px] font-bold text-mel-brown">
+                ${product.category}
+              </span>
+              <span class="px-2.5 py-0.5 rounded-full border backdrop-blur-md text-[10px] font-semibold ${getGenderBadgeStyle(gender)}">
+                ${gender}
+              </span>
+            </div>
+
+            <!-- Aviso discreto de últimas unidades ou esgotado -->
+            ${
+              isOutOfStock
+                ? `<span class="absolute bottom-2.5 left-3 px-2.5 py-1 rounded-lg bg-red-900/90 text-white text-[10px] font-bold uppercase tracking-wider">Esgotado</span>`
+                : stock <= 3
+                ? `<span class="absolute bottom-2.5 left-3 px-2.5 py-0.5 rounded-lg bg-amber-900/85 text-amber-100 text-[10px] font-semibold">Últimas ${stock} un.</span>`
+                : ''
+            }
+
+            <button
+              onclick="toggleFavorite('${product.id}', event)"
+              aria-label="Favoritar ${product.name}"
+              class="absolute top-3 right-3 w-8 h-8 rounded-full apple-glass-badge hover:border-mel-gold flex items-center justify-center shadow-xs transition-all active:scale-90"
+            >
+              <i data-lucide="heart" class="w-4 h-4 ${isFav ? 'fill-mel-gold text-mel-gold' : 'text-mel-brown'}"></i>
+            </button>
+          </div>
+
+          <div class="p-3.5 sm:p-4 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-1">
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-mel-gold truncate">${product.brand}</span>
+                <span class="text-[11px] text-mel-muted shrink-0">${product.volume}</span>
+              </div>
+
+              <h3
+                onclick="openProductDetailModal('${product.id}')"
+                class="text-xs sm:text-sm font-semibold text-mel-brown mt-1 line-clamp-2 cursor-pointer hover:text-mel-gold transition-colors leading-snug"
+              >
+                ${product.name}
+              </h3>
+            </div>
+
+            <div class="mt-3 pt-3 border-t border-mel-border/70">
+              <p class="text-base sm:text-lg font-bold text-mel-brown">${formatBRL(product.price)}</p>
+
+              <div class="grid grid-cols-5 gap-1.5 mt-2.5">
+                <button
+                  onclick="openProductDetailModal('${product.id}')"
+                  class="col-span-3 py-2 px-2 rounded-xl border border-mel-brown/20 hover:border-mel-brown hover:bg-mel-brown/5 text-[11px] sm:text-xs font-semibold text-mel-brown transition-colors"
+                >
+                  Ver Detalhes
+                </button>
+                <button
+                  onclick="addToCart('${product.id}')"
+                  ${isOutOfStock ? 'disabled' : ''}
+                  title="${isOutOfStock ? 'Produto Esgotado' : 'Adicionar à Sacola'}"
+                  class="col-span-2 py-2 px-2 rounded-xl ${
+                    isOutOfStock
+                      ? 'bg-gray-200 text-gray-400 cursor-not-allowed'
+                      : 'bg-mel-brown hover:bg-mel-brownMid text-white active:scale-95'
+                  } text-xs font-medium flex items-center justify-center gap-1 transition-all"
+                >
+                  <i data-lucide="shopping-bag" class="w-3.5 h-3.5 ${isOutOfStock ? 'text-gray-400' : 'text-mel-goldLight'}"></i>
+                  <span class="hidden sm:inline text-[11px]">${isOutOfStock ? 'Indisp.' : 'Add'}</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderHomeSections() {
+      const visibleProducts = appState.products.filter((p) => p.available);
+
+      const heroItems = visibleProducts.filter((p) => p.featured && p.stock > 0).slice(0, 2);
+      const heroContainer = document.getElementById('hero-featured-preview');
+      if (heroContainer) {
+        heroContainer.innerHTML = heroItems
+          .map(
+            (p) => `
+          <div onclick="openProductDetailModal('${p.id}')" class="group cursor-pointer rounded-2xl bg-white/85 hover:bg-white p-3 border border-white hover:border-mel-gold/60 shadow-xs transition-all text-center">
+            <div class="aspect-square rounded-xl overflow-hidden bg-mel-surface mb-2.5">
+              <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+            </div>
+            <span class="text-[10px] font-semibold uppercase tracking-wider text-mel-gold block truncate">${p.brand}</span>
+            <h4 class="text-xs font-bold text-mel-brown truncate mt-0.5">${p.name}</h4>
+            <p class="text-xs font-bold text-mel-brown mt-1">${formatBRL(p.price)}</p>
+          </div>
+        `
+          )
+          .join('');
+      }
+
+      const featured = visibleProducts.filter((p) => p.featured).slice(0, 4);
+      document.getElementById('home-featured-grid').innerHTML = (featured.length ? featured : visibleProducts.slice(0, 4))
+        .map(createProductCardHTML)
+        .join('');
+
+      const bestsellers = visibleProducts.filter((p) => p.bestseller).slice(0, 4);
+      document.getElementById('home-bestsellers-grid').innerHTML = (bestsellers.length ? bestsellers : visibleProducts.slice(0, 4))
+        .map(createProductCardHTML)
+        .join('');
+
+      const newest = [...visibleProducts].reverse().slice(0, 4);
+      document.getElementById('home-newarrivals-grid').innerHTML = newest.map(createProductCardHTML).join('');
+
+      const brands = [...new Set(visibleProducts.map((p) => p.brand))].sort();
+      document.getElementById('home-brands-list').innerHTML = brands
+        .map(
+          (brand) => `
+        <button
+          onclick="filterByBrandFromHome('${brand.replace(/'/g, "\\'")}')"
+          class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 backdrop-blur-md border border-mel-gold/35 hover:border-mel-goldLight text-xs sm:text-sm font-semibold text-white shadow-sm transition-all active:scale-95"
+        >
+          ${brand}
+        </button>
+      `
+        )
+        .join('');
+
+      lucide.createIcons();
+    }
+
+    function filterByBrandFromHome(brand) {
+      resetFilters();
+      appState.filters.brand = brand;
+      navigateTo('catalog', { customNavKey: 'all-all' });
+      const brandSel = document.getElementById('filter-brand');
+      if (brandSel) brandSel.value = brand;
+      applyFilters();
+    }
+
+    function populateBrandFilter() {
+      const select = document.getElementById('filter-brand');
+      if (!select) return;
+      const currentVal = appState.filters.brand;
+      const brands = [...new Set(appState.products.filter((p) => p.available).map((p) => p.brand))].sort();
+
+      select.innerHTML =
+        `<option value="all">Todas as Marcas</option>` +
+        brands.map((b) => `<option value="${b}">${b}</option>`).join('');
+
+      if (brands.includes(currentVal)) {
+        select.value = currentVal;
+      }
+    }
+
+    function toggleFavoritesOnlyFilter() {
+      appState.filters.onlyFavorites = !appState.filters.onlyFavorites;
+      updateFavFilterButtonUI();
+      applyFilters();
+    }
+
+    function updateFavFilterButtonUI() {
+      const btn = document.getElementById('filter-only-favs');
+      const statusText = document.getElementById('fav-toggle-status');
+      if (!btn) return;
+      if (appState.filters.onlyFavorites) {
+        btn.classList.add('bg-mel-brown', 'border-mel-brown', 'text-white');
+        btn.classList.remove('bg-white', 'border-mel-border', 'text-mel-brown');
+        if (statusText) statusText.textContent = 'Sim';
+      } else {
+        btn.classList.remove('bg-mel-brown', 'border-mel-brown', 'text-white');
+        btn.classList.add('bg-white', 'border-mel-border', 'text-mel-brown');
+        if (statusText) statusText.textContent = 'Não';
+      }
+    }
+
+    function resetFilters() {
+      appState.filters = {
+        search: '',
+        category: 'all',
+        gender: 'all',
+        brand: 'all',
+        maxPrice: 10000,
+        onlyFavorites: false,
+        sort: 'featured',
+      };
+      syncSearchInputs('');
+      const brandSel = document.getElementById('filter-brand');
+      const slider = document.getElementById('price-range-slider');
+      const display = document.getElementById('price-slider-display');
+      const sortSel = document.getElementById('sort-select');
+
+      if (brandSel) brandSel.value = 'all';
+      if (slider) slider.value = 10000;
+      if (display) display.textContent = 'Até R$ 10.000 (Todos)';
+      if (sortSel) sortSel.value = 'featured';
+
+      updateFavFilterButtonUI();
+      syncTreeFilterButtonsUI();
+
+      if (appState.currentView === 'catalog') {
+        updateDesktopNavHighlight('all-all');
+      }
+      applyFilters();
+    }
+
+    function applyFilters() {
+      const brandSel = document.getElementById('filter-brand');
+      const sortSel = document.getElementById('sort-select');
+      if (brandSel) appState.filters.brand = brandSel.value;
+      if (sortSel) appState.filters.sort = sortSel.value;
+
+      const q = appState.filters.search.trim().toLowerCase();
+      let list = appState.products.filter((p) => p.available);
+
+      if (q) {
+        list = list.filter(
+          (p) =>
+            p.name.toLowerCase().includes(q) ||
+            p.brand.toLowerCase().includes(q) ||
+            (p.family && p.family.toLowerCase().includes(q)) ||
+            (p.topNotes && p.topNotes.toLowerCase().includes(q)) ||
+            (p.heartNotes && p.heartNotes.toLowerCase().includes(q)) ||
+            (p.baseNotes && p.baseNotes.toLowerCase().includes(q))
+        );
+      }
+
+      if (appState.filters.category !== 'all') {
+        list = list.filter((p) => p.category === appState.filters.category);
+      }
+
+      if (appState.filters.gender !== 'all') {
+        list = list.filter((p) => (p.gender || 'Feminino') === appState.filters.gender);
+      }
+
+      if (appState.filters.brand !== 'all') {
+        list = list.filter((p) => p.brand === appState.filters.brand);
+      }
+
+      if (appState.filters.maxPrice < 10000) {
+        list = list.filter((p) => p.price <= appState.filters.maxPrice);
+      }
+
+      if (appState.filters.onlyFavorites) {
+        list = list.filter((p) => appState.favorites.includes(p.id));
+      }
+
+      if (appState.filters.sort === 'price-asc') {
+        list.sort((a, b) => a.price - b.price);
+      } else if (appState.filters.sort === 'price-desc') {
+        list.sort((a, b) => b.price - a.price);
+      } else if (appState.filters.sort === 'alpha-asc') {
+        list.sort((a, b) => a.name.localeCompare(b.name));
+      } else {
+        list.sort((a, b) => Number(b.featured) - Number(a.featured));
+      }
+
+      const grid = document.getElementById('catalog-grid');
+      const empty = document.getElementById('catalog-empty');
+      const heading = document.getElementById('catalog-heading');
+      const breadcrumb = document.getElementById('catalog-breadcrumb-label');
+      const countLabel = document.getElementById('catalog-count-label');
+
+      let titleParts = [];
+      if (appState.filters.onlyFavorites) {
+        titleParts.push('Meus Favoritos');
+      } else {
+        if (appState.filters.category !== 'all') titleParts.push(`Perfumes ${appState.filters.category}s`);
+        else titleParts.push('Todos os Perfumes');
+
+        if (appState.filters.gender !== 'all') titleParts.push(`• ${appState.filters.gender}s`);
+        if (appState.filters.brand !== 'all') titleParts.push(`• ${appState.filters.brand}`);
+      }
+
+      const finalTitle = titleParts.join(' ');
+      heading.textContent = finalTitle;
+      if (breadcrumb) breadcrumb.textContent = finalTitle;
+      countLabel.textContent = `${list.length} ${list.length === 1 ? 'fragrância encontrada' : 'fragrâncias encontradas'}`;
+
+      updateActiveFilterChipsAndBadge();
+
+      if (list.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+      } else {
+        empty.classList.add('hidden');
+        grid.innerHTML = list.map(createProductCardHTML).join('');
+      }
+
+      lucide.createIcons();
+    }
+
+    function updateActiveFilterChipsAndBadge() {
+      const chipsContainer = document.getElementById('active-filter-chips');
+      const badge = document.getElementById('active-filters-badge');
+      if (!chipsContainer || !badge) return;
+
+      const chips = [];
+      if (appState.filters.category !== 'all') chips.push(`Tipo: ${appState.filters.category}`);
+      if (appState.filters.gender !== 'all') chips.push(`Público: ${appState.filters.gender}`);
+      if (appState.filters.brand !== 'all') chips.push(`Marca: ${appState.filters.brand}`);
+      if (appState.filters.maxPrice < 10000) chips.push(`Até ${formatBRL(appState.filters.maxPrice)}`);
+      if (appState.filters.onlyFavorites) chips.push('Favoritos');
+
+      if (chips.length > 0) {
+        badge.textContent = chips.length;
+        badge.classList.remove('hidden');
+        chipsContainer.classList.remove('hidden');
+        chipsContainer.innerHTML =
+          chips
+            .map(
+              (c) => `<span class="px-3 py-1 rounded-full bg-mel-goldPale border border-mel-gold/40 text-[11px] font-semibold text-mel-brown">${c}</span>`
+            )
+            .join('') +
+          `<button onclick="resetFilters()" class="text-[11px] font-semibold text-mel-muted hover:text-mel-brown underline ml-1">Limpar</button>`;
+      } else {
+        badge.classList.add('hidden');
+        chipsContainer.classList.add('hidden');
+        chipsContainer.innerHTML = '';
+      }
+    }
+
+    function toggleFavorite(productId, event) {
+      if (event) event.stopPropagation();
+      const idx = appState.favorites.indexOf(productId);
+      if (idx >= 0) {
+        appState.favorites.splice(idx, 1);
+        showToast('Removido dos favoritos.', 'info');
+      } else {
+        appState.favorites.push(productId);
+        showToast('Salvo nos seus favoritos!');
+      }
+      saveFavoritesState();
+
+      if (appState.currentView === 'home') renderHomeSections();
+      if (appState.currentView === 'catalog') applyFilters();
+    }
+
+    function openProductDetailModal(productId) {
+      const product = appState.products.find((p) => p.id === productId);
+      if (!product) return;
+
+      const isFav = appState.favorites.includes(product.id);
+      const gender = product.gender || 'Feminino';
+      const stock = typeof product.stock === 'number' ? product.stock : 0;
+      const isOutOfStock = stock <= 0;
+      const fallbackImg = `https://placehold.co/600x600/F7F5F3/2E1A12?text=${encodeURIComponent(product.brand)}`;
+
+      document.getElementById('modal-detail-brand').textContent = product.brand;
+      document.getElementById('modal-detail-category').textContent = product.category;
+      document.getElementById('modal-detail-gender').textContent = gender;
+      const imgEl = document.getElementById('modal-detail-img');
+      imgEl.src = product.image;
+      imgEl.onerror = () => (imgEl.src = fallbackImg);
+
+      document.getElementById('modal-detail-name').textContent = product.name;
+      document.getElementById('modal-detail-volume').textContent = product.volume;
+
+      const stockBadge = document.getElementById('modal-detail-stock-badge');
+      if (isOutOfStock) {
+        stockBadge.className = 'text-xs text-red-700 font-semibold flex items-center gap-1';
+        stockBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-red-600"></span> Esgotado no momento`;
+      } else {
+        stockBadge.className = 'text-xs text-emerald-700 font-medium flex items-center gap-1';
+        stockBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Em estoque (${stock} ${stock === 1 ? 'unidade' : 'unidades'})`;
+      }
+
+      document.getElementById('modal-detail-price').textContent = formatBRL(product.price);
+      document.getElementById('modal-detail-desc').textContent = product.description || 'Fragrância importada selecionada com garantia de procedência Mel Imports.';
+      document.getElementById('modal-detail-family').textContent = product.family || 'Importado';
+      document.getElementById('modal-detail-top').textContent = product.topNotes || '—';
+      document.getElementById('modal-detail-heart').textContent = product.heartNotes || '—';
+      document.getElementById('modal-detail-base').textContent = product.baseNotes || '—';
+
+      const favBtn = document.getElementById('modal-detail-fav-btn');
+      favBtn.innerHTML = `<i data-lucide="heart" class="w-5 h-5 ${isFav ? 'fill-mel-gold text-mel-gold' : 'text-mel-brown'}"></i>`;
+      favBtn.onclick = () => {
+        toggleFavorite(product.id);
+        openProductDetailModal(product.id);
+      };
+
+      const addBtn = document.getElementById('modal-detail-add-btn');
+      if (isOutOfStock) {
+        addBtn.disabled = true;
+        addBtn.className = 'w-full py-3.5 rounded-xl bg-gray-200 text-gray-500 text-sm font-semibold cursor-not-allowed flex items-center justify-center gap-2';
+        addBtn.innerHTML = `<span>Produto Esgotado</span>`;
+      } else {
+        addBtn.disabled = false;
+        addBtn.className = 'w-full py-3.5 rounded-xl bg-mel-brown hover:bg-mel-brownMid text-white text-sm font-semibold shadow-soft transition-all flex items-center justify-center gap-2 border border-mel-gold/30';
+        addBtn.innerHTML = `<i data-lucide="shopping-bag" class="w-4 h-4 text-mel-goldLight"></i><span>Adicionar à Sacola</span>`;
+        addBtn.onclick = () => {
+          addToCart(product.id);
+          closeProductDetailModal();
+          toggleCartDrawer(true);
+        };
+      }
+
+      document.getElementById('product-detail-modal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeProductDetailModal() {
+      document.getElementById('product-detail-modal').classList.add('hidden');
+    }
+
+    function toggleCartDrawer(open) {
+      const drawer = document.getElementById('cart-drawer');
+      const backdrop = document.getElementById('cart-drawer-backdrop');
+
+      if (open) {
+        renderCartDrawer();
+        backdrop.classList.remove('hidden');
+        drawer.classList.remove('translate-x-full');
+      } else {
+        drawer.classList.add('translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+    }
+
+    function addToCart(productId) {
+      const product = appState.products.find((p) => p.id === productId);
+      if (!product || !product.available) return;
+
+      const stock = typeof product.stock === 'number' ? product.stock : 0;
+      if (stock <= 0) {
+        showToast('Este perfume está esgotado no momento.', 'error');
+        return;
+      }
+
+      const existing = appState.cart.find((item) => item.productId === productId);
+      if (existing) {
+        if (existing.qty + 1 > stock) {
+          showToast(`Temos apenas ${stock} unidades deste perfume em estoque.`, 'info');
+          return;
+        }
+        existing.qty += 1;
+      } else {
+        appState.cart.push({ productId, qty: 1 });
+      }
+
+      saveCartState();
+      renderCartDrawer();
+      showToast(`"${product.name}" adicionado à sacola!`);
+    }
+
+    function updateCartQty(productId, delta) {
+      const item = appState.cart.find((i) => i.productId === productId);
+      const product = appState.products.find((p) => p.id === productId);
+      if (!item || !product) return;
+
+      const stock = typeof product.stock === 'number' ? product.stock : 0;
+      if (delta > 0 && item.qty + delta > stock) {
+        showToast(`Estoque máximo disponível: ${stock} unidades.`, 'info');
+        return;
+      }
+
+      item.qty += delta;
+      if (item.qty <= 0) {
+        appState.cart = appState.cart.filter((i) => i.productId !== productId);
+      }
+      saveCartState();
+      renderCartDrawer();
+    }
+
+    function removeCartItem(productId) {
+      appState.cart = appState.cart.filter((i) => i.productId !== productId);
+      saveCartState();
+      renderCartDrawer();
+    }
+
+    function renderCartDrawer() {
+      const container = document.getElementById('cart-items-container');
+      const footer = document.getElementById('cart-checkout-footer');
+      const totalEl = document.getElementById('cart-total-value');
+
+      if (appState.cart.length === 0) {
+        footer.classList.add('hidden');
+        container.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-12">
+            <div class="w-14 h-14 rounded-full bg-mel-brown text-mel-goldLight flex items-center justify-center mb-3">
+              <i data-lucide="shopping-bag" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-sm font-bold text-mel-brown">Sua sacola está vazia</h3>
+            <p class="text-xs text-mel-muted mt-1 max-w-xs">
+              Explore nosso catálogo e adicione os perfumes que deseja solicitar pelo WhatsApp.
+            </p>
+            <button onclick="toggleCartDrawer(false); filterCatalogHierarchy('all', 'all')" class="mt-5 px-5 py-2.5 rounded-xl bg-mel-brown text-white text-xs font-medium">
+              Ver Catálogo
+            </button>
+          </div>
+        `;
+        lucide.createIcons();
+        return;
+      }
+
+      footer.classList.remove('hidden');
+      let grandTotal = 0;
+
+      container.innerHTML = appState.cart
+        .map((item) => {
+          const p = appState.products.find((prod) => prod.id === item.productId);
+          if (!p) return '';
+          const subtotal = p.price * item.qty;
+          grandTotal += subtotal;
+
+          return `
+            <div class="flex gap-3.5 p-3 rounded-2xl apple-glass-warm">
+              <img src="${p.image}" alt="${p.name}" class="w-16 h-16 rounded-xl object-cover bg-white border border-mel-border shrink-0" />
+              <div class="flex-1 min-w-0">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <span class="text-[10px] font-semibold uppercase tracking-wider text-mel-gold block">${p.brand}</span>
+                    <h4 class="text-xs font-bold text-mel-brown truncate">${p.name}</h4>
+                    <span class="text-[11px] text-mel-muted">${p.volume} • Unit: ${formatBRL(p.price)}</span>
+                  </div>
+                  <button onclick="removeCartItem('${p.id}')" class="text-mel-muted hover:text-red-600 p-1" title="Remover">
+                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                  </button>
+                </div>
+
+                <div class="flex items-center justify-between mt-2.5">
+                  <div class="inline-flex items-center bg-white rounded-lg border border-mel-border">
+                    <button onclick="updateCartQty('${p.id}', -1)" class="px-2.5 py-1 text-xs font-bold text-mel-brown hover:bg-mel-surface">-</button>
+                    <span class="px-2.5 py-1 text-xs font-semibold text-mel-brown">${item.qty}</span>
+                    <button onclick="updateCartQty('${p.id}', 1)" class="px-2.5 py-1 text-xs font-bold text-mel-brown hover:bg-mel-surface">+</button>
+                  </div>
+                  <span class="text-xs font-bold text-mel-brown">${formatBRL(subtotal)}</span>
+                </div>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+
+      totalEl.textContent = formatBRL(grandTotal);
+      lucide.createIcons();
+    }
+
+    async function finalizeOrderWhatsApp() {
+      const nameInput = document.getElementById('checkout-customer-name');
+      const phoneInput = document.getElementById('checkout-customer-phone');
+
+      const customerName = nameInput.value.trim();
+      const customerPhone = phoneInput.value.trim();
+
+      if (!customerName || customerName.length < 2) {
+        showToast('Por favor, informe seu nome para continuar.', 'error');
+        nameInput.focus();
+        return;
+      }
+
+      if (customerPhone.replace(/\D/g, '').length < 10) {
+        showToast('Informe um número de WhatsApp válido com DDD.', 'error');
+        phoneInput.focus();
+        return;
+      }
+
+      if (appState.cart.length === 0) return;
+
+      const now = new Date();
+      const timestamp = now.toLocaleString('pt-BR');
+
+      let totalValue = 0;
+      const itemsDetailed = appState.cart
+        .map((item) => {
+          const p = appState.products.find((prod) => prod.id === item.productId);
+          if (!p) return null;
+          // Dar baixa automática no estoque
+          p.stock = Math.max(0, (typeof p.stock === 'number' ? p.stock : 0) - item.qty);
+          const subtotal = p.price * item.qty;
+          totalValue += subtotal;
+          return {
+            code: p.code,
+            name: p.name,
+            brand: p.brand,
+            volume: p.volume,
+            qty: item.qty,
+            unitPrice: p.price,
+            subtotal,
+          };
+        })
+        .filter(Boolean);
+
+      saveProductsState();
+
+      const orderRecord = {
+        id: 'PED-' + Date.now().toString().slice(-6),
+        timestamp,
+        customerName,
+        customerPhone,
+        items: itemsDetailed,
+        totalValue,
+        status: 'Novo Pedido',
+      };
+
+      appState.orders.unshift(orderRecord);
+      saveOrdersState();
+
+      if (supabaseClient) {
+        try {
+          await supabaseClient.from('orders').insert([orderRecord]);
+          for (const it of appState.cart) {
+            await supabaseClient.rpc('decrement_stock', { p_id: it.productId, p_qty: it.qty });
+          }
+        } catch (supaErr) {
+          console.warn('Erro ao salvar pedido no Supabase:', supaErr);
+        }
+      }
+
+      if (appState.config.sheetsWebhookUrl) {
+        sendOrderToGoogleSheets(orderRecord).catch((e) => console.warn('Falha ao enviar para planilha:', e));
+      }
+
+      const lines = [
+        `Olá, *Mel Imports*! ✨ Gostaria de solicitar os seguintes perfumes:`,
+        ``,
+        `*Cliente:* ${customerName}`,
+        `*WhatsApp:* ${customerPhone}`,
+        `*Pedido:* #${orderRecord.id}`,
+        ``,
+        `*Itens selecionados:*`,
+        ...itemsDetailed.map(
+          (i) => `• ${i.qty}x *${i.name}* (${i.brand} - ${i.volume}) — ${formatBRL(i.subtotal)}`
+        ),
+        ``,
+        `*Valor Total Estimado:* ${formatBRL(totalValue)}`,
+        ``,
+        `Aguardo confirmação de disponibilidade e condições de pagamento!`,
+      ];
+
+      const message = encodeURIComponent(lines.join('\n'));
+      const storePhone = (appState.config.whatsappNumber || '5517999999999').replace(/\D/g, '');
+      const waUrl = `https://wa.me/${storePhone}?text=${message}`;
+
+      appState.cart = [];
+      saveCartState();
+      renderAllViews();
+      toggleCartDrawer(false);
+
+      showToast('Pedido registrado e estoque atualizado! Abrindo WhatsApp...');
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+    }
+
+    async function sendOrderToGoogleSheets(orderRecord) {
+      const url = (appState.config.sheetsWebhookUrl || '').trim();
+      if (!url) return;
+      if (!url.includes('script.google.com/macros/s/')) {
+        // Se for link comum docs.google.com/spreadsheets ou Excel, evita erro de CORS e mantém salvo localmente
+        console.info('Link de planilha reconhecido (modo visualização/exportação CSV):', url);
+        return;
+      }
+
+      const payload = {
+        timestamp: orderRecord.timestamp,
+        customerName: orderRecord.customerName,
+        customerPhone: orderRecord.customerPhone,
+        productsSummary: orderRecord.items.map((i) => `${i.name} (${i.brand})`).join(' | '),
+        quantitiesSummary: orderRecord.items.map((i) => i.qty).join(' | '),
+        unitPricesSummary: orderRecord.items.map((i) => formatBRL(i.unitPrice)).join(' | '),
+        totalFormatted: formatBRL(orderRecord.totalValue),
+        status: orderRecord.status,
+      };
+
+      await fetch(url, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+    }
+
+    /**
+     * =========================================================================
+     * PAINEL ADMINISTRATIVO + CONTROLE DE ESTOQUE
+     * =========================================================================
+     */
+    function updateAdminHeaderButton() {
+      const label = document.getElementById('desktop-admin-label');
+      if (label) {
+        label.textContent = appState.adminSession ? 'Painel Admin' : 'Conta';
+      }
+    }
+
+    const PUBLIC_PRODUCT_COLUMNS = 'id, code, name, brand, category, gender, stock, volume, price, image, description, family, "topNotes", "heartNotes", "baseNotes", featured, bestseller, available';
+
+    async function restoreSupabaseAuthAndData() {
+      if (!supabaseClient) return;
+      try {
+        const { data: sessionData } = await supabaseClient.auth.getSession();
+        const user = sessionData?.session?.user;
+        const allowedEmail = (appState.config.adminEmail || '').trim().toLowerCase();
+
+        if (user && (!allowedEmail || user.email.toLowerCase() === allowedEmail)) {
+          appState.adminSession = { mode: 'supabase', email: user.email };
+        } else {
+          if (user) await supabaseClient.auth.signOut().catch(() => {});
+          appState.adminSession = null;
+        }
+        await loadDataFromSupabase();
+      } catch (err) {
+        console.warn('Falha ao restaurar sessão Supabase:', err);
+      }
+    }
+
+    async function loadDataFromSupabase() {
+      if (!supabaseClient) return;
+      try {
+        const isAdmin = Boolean(appState.adminSession);
+        const query = isAdmin
+          ? supabaseClient.from('products').select('*').order('code', { ascending: true })
+          : supabaseClient.from('products').select(PUBLIC_PRODUCT_COLUMNS).eq('available', true).order('code', { ascending: true });
+
+        const { data: prods, error } = await query;
+        if (!error && Array.isArray(prods)) {
+          appState.products = prods.map((p) => ({
+            ...p,
+            costPrice: Number(p.costPrice) || 0,
+            price: Number(p.price) || 0,
+            minPrice: Number(p.minPrice) || 0,
+            stock: typeof p.stock === 'number' ? p.stock : 0,
+          }));
+          saveProductsState();
+        }
+
+        if (isAdmin) {
+          const { data: ords, error: ordErr } = await supabaseClient
+            .from('orders')
+            .select('*')
+            .order('created_at', { ascending: false });
+          if (!ordErr && Array.isArray(ords)) {
+            appState.orders = ords;
+            saveOrdersState();
+          }
+        }
+      } catch (err) {
+        console.warn('Erro ao carregar dados do Supabase:', err);
+      }
+    }
+
+    async function handleSupabaseLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById('admin-email-input').value.trim();
+      const password = document.getElementById('admin-password-input').value;
+      const btn = document.getElementById('admin-login-submit-btn');
+
+      if (!supabaseClient) {
+        showToast('Configure o arquivo config.js com sua URL e Chave do Supabase primeiro.', 'error');
+        return;
+      }
+
+      const allowedEmail = (appState.config.adminEmail || '').trim().toLowerCase();
+      if (allowedEmail && email.toLowerCase() !== allowedEmail) {
+        showToast('Acesso negado: este e-mail não tem permissão de administrador.', 'error');
+        return;
+      }
+
+      try {
+        if (btn) btn.disabled = true;
+        const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+        if (error) throw error;
+
+        if (allowedEmail && data.user.email.toLowerCase() !== allowedEmail) {
+          await supabaseClient.auth.signOut();
+          showToast('Acesso negado: usuário não autorizado.', 'error');
+          return;
+        }
+
+        appState.adminSession = { mode: 'supabase', email: data.user.email };
+        await loadDataFromSupabase();
+        updateAdminHeaderButton();
+        renderAllViews();
+        renderAdminView();
+        showToast('Acesso administrativo liberado!');
+      } catch (err) {
+        showToast('E-mail ou senha inválidos.', 'error');
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    }
+
+    async function logoutAdmin() {
+      if (supabaseClient) {
+        await supabaseClient.auth.signOut().catch(() => {});
+      }
+      appState.adminSession = null;
+      sessionStorage.removeItem(STORAGE_KEYS.ADMIN_SESSION);
+      appState.products = appState.products.map((p) => ({ ...p, costPrice: 0, minPrice: 0 }));
+      saveProductsState();
+      updateAdminHeaderButton();
+      renderAllViews();
+      renderAdminView();
+      showToast('Você saiu do painel administrativo.', 'info');
+    }
+
+    function renderAdminView() {
+      const authGate = document.getElementById('admin-auth-gate');
+      const dashContainer = document.getElementById('admin-dashboard-container');
+
+      if (!appState.adminSession) {
+        authGate.classList.remove('hidden');
+        dashContainer.classList.add('hidden');
+        return;
+      }
+
+      authGate.classList.add('hidden');
+      dashContainer.classList.remove('hidden');
+
+      document.getElementById('admin-session-badge').textContent =
+        appState.adminSession.mode === 'supabase'
+          ? `Conectado: ${appState.adminSession.email}`
+          : 'Acesso da Proprietária';
+
+      document.getElementById('cfg-whatsapp-number').value = appState.config.whatsappNumber || '';
+      document.getElementById('cfg-sheets-webhook').value = appState.config.sheetsWebhookUrl || '';
+      detectSpreadsheetLinkType(appState.config.sheetsWebhookUrl || '');
+      document.getElementById('cfg-supabase-url').value = appState.config.supabaseUrl || '';
+      document.getElementById('cfg-supabase-anon').value = appState.config.supabaseAnonKey || '';
+
+      const sheetsPill = document.getElementById('sheets-status-pill');
+      if (appState.config.sheetsWebhookUrl) {
+        sheetsPill.textContent = 'Planilha: Conectada';
+        sheetsPill.className = 'px-3 py-1.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200';
+      } else {
+        sheetsPill.textContent = 'Planilha: Opcional';
+        sheetsPill.className = 'px-3 py-1.5 rounded-full text-xs font-medium bg-white text-mel-muted border border-mel-border';
+      }
+
+      renderAdminDashboardKPIs();
+      renderAdminProductsTable();
+      renderAdminOrdersTable();
+      populateNegotiationSimulator();
+      lucide.createIcons();
+    }
+
+    function switchAdminTab(tabName) {
+      appState.currentAdminTab = tabName;
+      const tabs = ['dashboard', 'products', 'orders', 'integrations', 'backup'];
+
+      tabs.forEach((t) => {
+        document.getElementById(`admin-tab-${t}`).classList.toggle('hidden', t !== tabName);
+      });
+
+      document.querySelectorAll('.admin-tab-btn').forEach((btn) => {
+        const active = btn.dataset.adminTab === tabName;
+        if (active) {
+          btn.classList.add('bg-mel-brown', 'text-white', 'font-semibold');
+          btn.classList.remove('text-mel-muted', 'hover:text-mel-brown', 'hover:bg-mel-surface');
+        } else {
+          btn.classList.remove('bg-mel-brown', 'text-white', 'font-semibold');
+          btn.classList.add('text-mel-muted', 'hover:text-mel-brown', 'hover:bg-mel-surface');
+        }
+      });
+
+      lucide.createIcons();
+    }
+
+    function renderAdminDashboardKPIs() {
+      const total = appState.products.length;
+      const available = appState.products.filter((p) => p.available).length;
+      const ordersCount = appState.orders.length;
+
+      let totalUnits = 0;
+      let lowStockCount = 0;
+      let totalMarginPct = 0;
+
+      appState.products.forEach((p) => {
+        const st = typeof p.stock === 'number' ? p.stock : 0;
+        totalUnits += st;
+        if (st <= 2) lowStockCount += 1;
+        if (p.price > 0) {
+          totalMarginPct += ((p.price - p.costPrice) / p.price) * 100;
+        }
+      });
+      const avgMargin = total > 0 ? (totalMarginPct / total).toFixed(1) : '0.0';
+
+      document.getElementById('kpi-total-products').textContent = total;
+      document.getElementById('kpi-available-label').textContent = `${available} ativos na vitrine`;
+      document.getElementById('kpi-total-stock').textContent = totalUnits;
+      document.getElementById('kpi-lowstock-label').textContent = `${lowStockCount} com estoque baixo/zerado`;
+      document.getElementById('kpi-total-orders').textContent = ordersCount;
+      document.getElementById('kpi-avg-margin').textContent = `${avgMargin}%`;
+
+      const alertBox = document.getElementById('low-stock-alert-box');
+      const alertText = document.getElementById('low-stock-alert-text');
+      if (lowStockCount > 0) {
+        alertBox.classList.remove('hidden');
+        alertText.textContent = `Você tem ${lowStockCount} ${lowStockCount === 1 ? 'perfume' : 'perfumes'} com 2 ou menos unidades na loja.`;
+      } else {
+        alertBox.classList.add('hidden');
+      }
+    }
+
+    async function adjustProductStock(productId, delta) {
+      const prod = appState.products.find((p) => p.id === productId);
+      if (!prod) return;
+      const current = typeof prod.stock === 'number' ? prod.stock : 0;
+      prod.stock = Math.max(0, current + delta);
+      saveProductsState();
+      renderAllViews();
+      renderAdminView();
+      if (supabaseClient && appState.adminSession) {
+        await supabaseClient.from('products').update({ stock: prod.stock }).eq('id', productId);
+      }
+      showToast(`Estoque de "${prod.name}": ${prod.stock} un.`);
+    }
+
+    function renderAdminProductsTable() {
+      const tbody = document.getElementById('admin-products-tbody');
+      tbody.innerHTML = appState.products
+        .map((p) => {
+          const stock = typeof p.stock === 'number' ? p.stock : 0;
+          const stockBadgeColor =
+            stock === 0
+              ? 'bg-red-100 text-red-800 border-red-200'
+              : stock <= 2
+              ? 'bg-amber-100 text-amber-900 border-amber-200'
+              : 'bg-emerald-50 text-emerald-800 border-emerald-200';
+
+          return `
+          <tr class="hover:bg-mel-surface/50">
+            <td class="py-3.5 px-4">
+              <div class="flex items-center gap-3">
+                <img src="${p.image}" alt="${p.name}" class="w-11 h-11 rounded-xl object-cover border border-mel-border bg-mel-surface shrink-0" />
+                <div>
+                  <span class="text-[10px] font-mono font-bold text-mel-gold">${p.code}</span>
+                  <div class="font-semibold text-mel-brown">${p.name}</div>
+                  <div class="text-[11px] text-mel-muted">${p.brand} • ${p.volume}</div>
+                </div>
+              </div>
+            </td>
+            <td class="py-3.5 px-4">
+              <span class="text-xs font-semibold text-mel-brown block">${p.category}</span>
+              <span class="text-[11px] text-mel-muted">${p.gender || 'Feminino'}</span>
+            </td>
+            <td class="py-3.5 px-4">
+              <div class="inline-flex items-center gap-1.5 bg-white rounded-xl border border-mel-border p-1">
+                <button onclick="adjustProductStock('${p.id}', -1)" class="w-6 h-6 rounded-lg bg-mel-surface hover:bg-red-50 text-mel-brown font-bold text-xs flex items-center justify-center" title="Diminuir 1">-</button>
+                <span class="px-2 py-0.5 rounded-md border text-xs font-bold ${stockBadgeColor}">${stock} un.</span>
+                <button onclick="adjustProductStock('${p.id}', 1)" class="w-6 h-6 rounded-lg bg-mel-surface hover:bg-emerald-50 text-mel-brown font-bold text-xs flex items-center justify-center" title="Adicionar 1">+</button>
+              </div>
+            </td>
+            <td class="py-3.5 px-4 text-mel-muted font-medium">${formatBRL(p.costPrice)}</td>
+            <td class="py-3.5 px-4 font-bold text-mel-brown">${formatBRL(p.price)}</td>
+            <td class="py-3.5 px-4 text-amber-800 font-medium">${formatBRL(p.minPrice)}</td>
+            <td class="py-3.5 px-4">
+              <div class="flex flex-col gap-1.5">
+                <button
+                  onclick="toggleProductFlag('${p.id}', 'available')"
+                  class="px-2.5 py-1 rounded-lg text-[11px] font-semibold text-left transition-colors ${
+                    p.available ? 'bg-emerald-50 text-emerald-700' : 'bg-gray-100 text-gray-600'
+                  }"
+                >
+                  ${p.available ? '● Visível' : '○ Oculto'}
+                </button>
+                <button
+                  onclick="toggleProductFlag('${p.id}', 'featured')"
+                  class="px-2.5 py-1 rounded-lg text-[11px] font-semibold text-left transition-colors ${
+                    p.featured ? 'bg-mel-goldPale text-mel-gold' : 'bg-mel-surface text-mel-muted'
+                  }"
+                >
+                  ${p.featured ? '★ Destaque' : '☆ Normal'}
+                </button>
+              </div>
+            </td>
+            <td class="py-3.5 px-4 text-right">
+              <div class="inline-flex items-center gap-1.5">
+                <button onclick="openProductFormModal('${p.id}')" class="p-2 rounded-xl border border-mel-border hover:border-mel-gold text-mel-brown" title="Editar">
+                  <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                </button>
+                <button onclick="deleteProduct('${p.id}')" class="p-2 rounded-xl border border-mel-border hover:bg-red-50 hover:border-red-200 text-red-600" title="Excluir">
+                  <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+            </td>
+          </tr>
+        `;
+        })
+        .join('');
+    }
+
+    async function toggleProductFlag(productId, field) {
+      const prod = appState.products.find((p) => p.id === productId);
+      if (!prod) return;
+      prod[field] = !prod[field];
+      saveProductsState();
+      renderAllViews();
+      renderAdminView();
+      if (supabaseClient && appState.adminSession) {
+        await supabaseClient.from('products').update({ [field]: prod[field] }).eq('id', productId);
+      }
+      showToast('Status atualizado!');
+    }
+
+    async function deleteProduct(productId) {
+      const prod = appState.products.find((p) => p.id === productId);
+      if (!prod) return;
+      appState.products = appState.products.filter((p) => p.id !== productId);
+      saveProductsState();
+      renderAllViews();
+      renderAdminView();
+      if (supabaseClient && appState.adminSession) {
+        await supabaseClient.from('products').delete().eq('id', productId);
+      }
+      showToast(`"${prod.name}" removido.`, 'info');
+    }
+
+    function openProductFormModal(productId = null) {
+      const modal = document.getElementById('admin-product-modal');
+      const title = document.getElementById('admin-form-modal-title');
+
+      if (productId) {
+        const p = appState.products.find((item) => item.id === productId);
+        if (!p) return;
+        title.textContent = `Editar Perfume (${p.code})`;
+        document.getElementById('prod-form-id').value = p.id;
+        document.getElementById('prod-form-code').value = p.code;
+        document.getElementById('prod-form-name').value = p.name;
+        document.getElementById('prod-form-brand').value = p.brand;
+        document.getElementById('prod-form-category').value = p.category || 'Importado';
+        document.getElementById('prod-form-gender').value = p.gender || 'Feminino';
+        document.getElementById('prod-form-stock').value = typeof p.stock === 'number' ? p.stock : 5;
+        document.getElementById('prod-form-volume').value = p.volume;
+        document.getElementById('prod-form-image').value = p.image || '';
+        setProductImagePreview(p.image || '');
+        document.getElementById('prod-form-cost').value = p.costPrice;
+        document.getElementById('prod-form-price').value = p.price;
+        document.getElementById('prod-form-minprice').value = p.minPrice;
+        document.getElementById('prod-form-desc').value = p.description || '';
+        document.getElementById('prod-form-family').value = p.family || '';
+        document.getElementById('prod-form-top').value = p.topNotes || '';
+        document.getElementById('prod-form-heart').value = p.heartNotes || '';
+        document.getElementById('prod-form-base').value = p.baseNotes || '';
+        document.getElementById('prod-form-featured').checked = Boolean(p.featured);
+        document.getElementById('prod-form-bestseller').checked = Boolean(p.bestseller);
+        document.getElementById('prod-form-available').checked = Boolean(p.available);
+      } else {
+        title.textContent = 'Cadastrar Novo Perfume';
+        document.getElementById('admin-product-form').reset();
+        document.getElementById('prod-form-id').value = '';
+        const nextNum = String(appState.products.length + 1).padStart(3, '0');
+        document.getElementById('prod-form-code').value = `MEL-${nextNum}`;
+        document.getElementById('prod-form-stock').value = 5;
+        document.getElementById('prod-form-available').checked = true;
+        setProductImagePreview('');
+      }
+
+      updateFormMarginPreview();
+      modal.classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeProductFormModal() {
+      document.getElementById('admin-product-modal').classList.add('hidden');
+    }
+
+    function updateFormMarginPreview() {
+      const cost = parseFloat(document.getElementById('prod-form-cost').value) || 0;
+      const price = parseFloat(document.getElementById('prod-form-price').value) || 0;
+      const profit = price - cost;
+      const pct = price > 0 ? ((profit / price) * 100).toFixed(1) : '0.0';
+      document.getElementById('form-margin-preview').textContent = `Lucro: ${formatBRL(profit)} (${pct}%)`;
+    }
+
+    function setProductImagePreview(src) {
+      const img = document.getElementById('prod-form-image-preview');
+      const placeholder = document.getElementById('prod-form-image-placeholder');
+      if (!img || !placeholder) return;
+      if (src) {
+        img.src = src;
+        img.classList.remove('hidden');
+        placeholder.classList.add('hidden');
+      } else {
+        img.src = '';
+        img.classList.add('hidden');
+        placeholder.classList.remove('hidden');
+      }
+    }
+
+    function clearProductImageUpload() {
+      document.getElementById('prod-form-image').value = '';
+      const fileInput = document.getElementById('prod-form-image-file');
+      if (fileInput) fileInput.value = '';
+      setProductImagePreview('');
+    }
+
+    function handleProductImageFileUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        const img = new Image();
+        img.onload = function() {
+          const MAX_DIM = 1000;
+          let w = img.width;
+          let h = img.height;
+          if (w > MAX_DIM || h > MAX_DIM) {
+            if (w > h) {
+              h = Math.round((h * MAX_DIM) / w);
+              w = MAX_DIM;
+            } else {
+              w = Math.round((w * MAX_DIM) / h);
+              h = MAX_DIM;
+            }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          const optimizedDataUrl = canvas.toDataURL('image/jpeg', 0.85);
+          document.getElementById('prod-form-image').value = optimizedDataUrl;
+          setProductImagePreview(optimizedDataUrl);
+          showToast(`Foto carregada (${w}×${h}px)!`);
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function detectSpreadsheetLinkType(rawUrl) {
+      const box = document.getElementById('sheets-link-detector');
+      if (!box) return;
+      const url = (rawUrl || '').trim();
+      if (!url) {
+        box.innerHTML = 'Cole qualquer link do Google Planilhas ou Excel acima para reconhecimento automático.';
+        return;
+      }
+      if (url.includes('script.google.com/macros/s/')) {
+        box.innerHTML = '✅ <strong>Google Apps Script conectado:</strong> envio automático em tempo real ativado.';
+      } else if (url.includes('docs.google.com/spreadsheets/d/')) {
+        const match = url.match(/\/d\/([a-zA-Z0-9-_]+)/);
+        const idPreview = match ? match[1].slice(0, 14) + '...' : 'identificado';
+        box.innerHTML = `📊 <strong>Planilha Google reconhecida (ID: ${idPreview}):</strong> link salvo! Obs.: para gravação automática sem API paga, use o Apps Script da planilha ou exporte em Excel (.CSV).`;
+      } else if (url.includes('onedrive.live.com') || url.includes('sharepoint.com') || url.toLowerCase().endsWith('.xlsx')) {
+        box.innerHTML = '📗 <strong>Planilha Excel reconhecida:</strong> link salvo! Use "Exportar Excel (.CSV)" para atualizar seus pedidos no Excel.';
+      } else {
+        box.innerHTML = '🔗 <strong>Link de planilha salvo.</strong>';
+      }
+    }
+
+    function saveProductFromForm(e) {
+      e.preventDefault();
+      const imageVal = document.getElementById('prod-form-image').value.trim();
+      if (!imageVal) {
+        showToast('Selecione ou tire uma foto do perfume antes de salvar.', 'error');
+        return;
+      }
+      const existingId = document.getElementById('prod-form-id').value;
+
+      const productData = {
+        id: existingId || 'prod-' + Date.now(),
+        code: document.getElementById('prod-form-code').value.trim(),
+        name: document.getElementById('prod-form-name').value.trim(),
+        brand: document.getElementById('prod-form-brand').value.trim(),
+        category: document.getElementById('prod-form-category').value,
+        gender: document.getElementById('prod-form-gender').value,
+        stock: Math.max(0, parseInt(document.getElementById('prod-form-stock').value, 10) || 0),
+        volume: document.getElementById('prod-form-volume').value.trim(),
+        image: document.getElementById('prod-form-image').value.trim(),
+        costPrice: parseFloat(document.getElementById('prod-form-cost').value) || 0,
+        price: parseFloat(document.getElementById('prod-form-price').value) || 0,
+        minPrice: parseFloat(document.getElementById('prod-form-minprice').value) || 0,
+        description: document.getElementById('prod-form-desc').value.trim(),
+        family: document.getElementById('prod-form-family').value.trim(),
+        topNotes: document.getElementById('prod-form-top').value.trim(),
+        heartNotes: document.getElementById('prod-form-heart').value.trim(),
+        baseNotes: document.getElementById('prod-form-base').value.trim(),
+        featured: document.getElementById('prod-form-featured').checked,
+        bestseller: document.getElementById('prod-form-bestseller').checked,
+        available: document.getElementById('prod-form-available').checked,
+      };
+
+      if (existingId) {
+        const idx = appState.products.findIndex((p) => p.id === existingId);
+        if (idx >= 0) appState.products[idx] = productData;
+        showToast('Perfume atualizado com sucesso!');
+      } else {
+        appState.products.push(productData);
+        showToast('Novo perfume adicionado à loja!');
+      }
+
+      saveProductsState();
+      if (supabaseClient && appState.adminSession) {
+        supabaseClient.from('products').upsert([productData]).then(({ error }) => {
+          if (error) showToast('Erro ao salvar na nuvem: ' + error.message, 'error');
+        });
+      }
+      closeProductFormModal();
+      renderAllViews();
+      renderAdminView();
+    }
+
+    function populateNegotiationSimulator() {
+      const select = document.getElementById('sim-product-select');
+      if (!select || appState.products.length === 0) return;
+
+      select.innerHTML = appState.products
+        .map((p) => `<option value="${p.id}">${p.code} — ${p.name} (${formatBRL(p.price)})</option>`)
+        .join('');
+      runNegotiationSimulator();
+    }
+
+    function runNegotiationSimulator() {
+      const select = document.getElementById('sim-product-select');
+      const box = document.getElementById('sim-result-box');
+      if (!select || !box) return;
+
+      const p = appState.products.find((item) => item.id === select.value);
+      if (!p) return;
+
+      const discountPct = parseFloat(document.getElementById('sim-discount-input').value) || 0;
+      const downPayment = parseFloat(document.getElementById('sim-downpayment-input').value) || 0;
+      const installments = parseInt(document.getElementById('sim-installments-select').value, 10) || 1;
+
+      const finalPrice = p.price * (1 - discountPct / 100);
+      const netProfit = finalPrice - p.costPrice;
+      const remaining = Math.max(0, finalPrice - downPayment);
+      const installmentValue = remaining / installments;
+      const isBelowMin = finalPrice < p.minPrice;
+
+      box.innerHTML = `
+        <div>
+          <span class="text-[11px] text-mel-muted block">Preço Final</span>
+          <strong class="text-base font-bold ${isBelowMin ? 'text-red-600' : 'text-mel-brown'}">${formatBRL(finalPrice)}</strong>
+          <span class="text-[10px] block ${isBelowMin ? 'text-red-600 font-semibold' : 'text-emerald-700'}">
+            ${isBelowMin ? `⚠ Abaixo do mínimo (${formatBRL(p.minPrice)})` : `✓ Dentro do mínimo (${formatBRL(p.minPrice)})`}
+          </span>
+        </div>
+
+        <div>
+          <span class="text-[11px] text-mel-muted block">Seu Lucro</span>
+          <strong class="text-base font-bold ${netProfit >= 0 ? 'text-emerald-700' : 'text-red-600'}">${formatBRL(netProfit)}</strong>
+          <span class="text-[10px] text-mel-muted block">Custo: ${formatBRL(p.costPrice)}</span>
+        </div>
+
+        <div>
+          <span class="text-[11px] text-mel-muted block">Parcelas</span>
+          <strong class="text-base font-bold text-mel-brown">${installments}x de ${formatBRL(installmentValue)}</strong>
+          <span class="text-[10px] text-mel-muted block">Entrada: ${formatBRL(downPayment)}</span>
+        </div>
+
+        <div class="flex items-center">
+          <button
+            onclick="copyProposalText('${p.name.replace(/'/g, "\\'")}', ${finalPrice}, ${downPayment}, ${installments}, ${installmentValue})"
+            class="w-full py-2 px-3 rounded-xl bg-mel-brown hover:bg-mel-brownMid text-white text-xs font-semibold transition-colors"
+          >
+            Copiar p/ WhatsApp
+          </button>
+        </div>
+      `;
+    }
+
+    function copyProposalText(name, finalPrice, downPayment, installments, installmentValue) {
+      const text =
+        downPayment > 0
+          ? `Condição especial Mel Imports para *${name}*: ${formatBRL(finalPrice)} (Entrada de ${formatBRL(downPayment)} + ${installments}x de ${formatBRL(installmentValue)}).`
+          : `Condição especial Mel Imports para *${name}*: ${formatBRL(finalPrice)} (${installments}x de ${formatBRL(installmentValue)}).`;
+
+      const temp = document.createElement('textarea');
+      temp.value = text;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand('copy');
+      document.body.removeChild(temp);
+      showToast('Texto copiado! Agora é só colar no WhatsApp.');
+    }
+
+    function renderAdminOrdersTable() {
+      const tbody = document.getElementById('admin-orders-tbody');
+      const empty = document.getElementById('admin-orders-empty');
+
+      if (appState.orders.length === 0) {
+        tbody.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+
+      empty.classList.add('hidden');
+      const statuses = ['Novo Pedido', 'Em Atendimento', 'Aguardando Pagamento', 'Concluído', 'Cancelado'];
+
+      tbody.innerHTML = appState.orders
+        .map(
+          (ord) => `
+          <tr class="hover:bg-mel-surface/50">
+            <td class="py-3.5 px-4 whitespace-nowrap text-xs text-mel-muted">
+              <strong class="text-mel-brown block">${ord.id}</strong>
+              ${ord.timestamp}
+            </td>
+            <td class="py-3.5 px-4 font-semibold text-mel-brown">${ord.customerName}</td>
+            <td class="py-3.5 px-4 text-xs text-mel-brown">${ord.customerPhone}</td>
+            <td class="py-3.5 px-4 text-xs text-mel-muted">
+              ${ord.items.map((i) => `${i.qty}x ${i.name}`).join('<br/>')}
+            </td>
+            <td class="py-3.5 px-4 font-bold text-mel-brown">${formatBRL(ord.totalValue)}</td>
+            <td class="py-3.5 px-4">
+              <select
+                onchange="updateOrderStatus('${ord.id}', this.value)"
+                class="bg-mel-surface border border-mel-border rounded-lg px-2.5 py-1.5 text-xs font-medium text-mel-brown outline-none focus:border-mel-gold"
+              >
+                ${statuses
+                  .map((st) => `<option value="${st}" ${ord.status === st ? 'selected' : ''}>${st}</option>`)
+                  .join('')}
+              </select>
+            </td>
+          </tr>
+        `
+        )
+        .join('');
+    }
+
+    async function updateOrderStatus(orderId, newStatus) {
+      const ord = appState.orders.find((o) => o.id === orderId);
+      if (!ord) return;
+      ord.status = newStatus;
+      saveOrdersState();
+      if (supabaseClient && appState.adminSession) {
+        await supabaseClient.from('orders').update({ status: newStatus }).eq('id', orderId);
+      }
+      showToast(`Pedido ${orderId} atualizado!`);
+    }
+
+    function saveIntegrationsConfig() {
+      appState.config.whatsappNumber = document.getElementById('cfg-whatsapp-number').value.trim();
+      appState.config.sheetsWebhookUrl = document.getElementById('cfg-sheets-webhook').value.trim();
+      appState.config.supabaseUrl = document.getElementById('cfg-supabase-url').value.trim();
+      appState.config.supabaseAnonKey = document.getElementById('cfg-supabase-anon').value.trim();
+
+      localStorage.setItem(STORAGE_KEYS.CONFIG, JSON.stringify(appState.config));
+      initSupabaseClient();
+      renderAdminView();
+      showToast('Configurações salvas!');
+    }
+
+    async function testGoogleSheetsWebhook() {
+      const url = document.getElementById('cfg-sheets-webhook').value.trim();
+      if (!url) {
+        showToast('Cole o link da planilha antes de testar.', 'error');
+        return;
+      }
+
+      appState.config.sheetsWebhookUrl = url;
+      localStorage.setItem(STORAGE_KEYS.CONFIG, JSON.stringify(appState.config));
+
+      const sampleOrder = {
+        timestamp: new Date().toLocaleString('pt-BR'),
+        customerName: 'Teste Mel Imports',
+        customerPhone: '(17) 99999-9999',
+        items: [{ name: 'Club de Nuit Milestone', brand: 'Armaf', qty: 1, unitPrice: 369 }],
+        totalValue: 369,
+        status: 'Teste de Conexão',
+      };
+
+      try {
+        await sendOrderToGoogleSheets(sampleOrder);
+        showToast('Teste enviado para a Planilha!');
+        renderAdminView();
+      } catch (err) {
+        showToast('Erro ao testar planilha.', 'error');
+      }
+    }
+
+    async function syncFromSupabase() {
+      if (!supabaseClient) {
+        showToast('Preencha URL e Key do Supabase no arquivo config.js primeiro.', 'info');
+        return;
+      }
+      try {
+        const { data, error } = await supabaseClient.from('products').select('*').order('code', { ascending: true });
+        if (error) throw error;
+        if (Array.isArray(data) && data.length > 0) {
+          appState.products = data.map((p) => ({
+            ...p,
+            costPrice: Number(p.costPrice) || 0,
+            price: Number(p.price) || 0,
+            minPrice: Number(p.minPrice) || 0,
+          }));
+          saveProductsState();
+          renderAllViews();
+          renderAdminView();
+          showToast(`${data.length} produtos sincronizados da nuvem!`);
+        } else if (appState.adminSession && appState.products.length > 0) {
+          const { error: upErr } = await supabaseClient.from('products').upsert(appState.products);
+          if (upErr) throw upErr;
+          showToast(`${appState.products.length} produtos iniciais enviados para o Supabase!`);
+        } else {
+          showToast('Nenhum produto encontrado no Supabase.', 'info');
+        }
+      } catch (err) {
+        showToast('Erro ao sincronizar: ' + err.message, 'error');
+      }
+    }
+
+    function exportBackupJSON() {
+      const backup = {
+        exportedAt: new Date().toISOString(),
+        brand: 'Mel Imports',
+        products: appState.products,
+        orders: appState.orders,
+        config: appState.config,
+      };
+      const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `mel-imports-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Backup baixado com sucesso!');
+    }
+
+    function exportCatalogCSV() {
+      const headers = ['Codigo', 'Nome', 'Marca', 'Tipo', 'Publico', 'Estoque', 'Volume', 'Custo', 'Preco_Loja', 'Preco_Minimo', 'Ativo'];
+      const rows = appState.products.map((p) => [
+        p.code,
+        `"${p.name.replace(/"/g, '""')}"`,
+        `"${p.brand.replace(/"/g, '""')}"`,
+        p.category,
+        p.gender || 'Feminino',
+        typeof p.stock === 'number' ? p.stock : 0,
+        p.volume,
+        p.costPrice.toFixed(2),
+        p.price.toFixed(2),
+        p.minPrice.toFixed(2),
+        p.available ? 'Sim' : 'Nao',
+      ]);
+
+      const csvContent = '\uFEFF' + [headers.join(';'), ...rows.map((r) => r.join(';'))].join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `mel-imports-estoque-${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Planilha baixada com sucesso!');
+    }
+
+    function importBackupJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (Array.isArray(parsed.products)) {
+            appState.products = parsed.products;
+            saveProductsState();
+          }
+          if (Array.isArray(parsed.orders)) {
+            appState.orders = parsed.orders;
+            saveOrdersState();
+          }
+          if (parsed.config) {
+            appState.config = { ...appState.config, ...parsed.config };
+            localStorage.setItem(STORAGE_KEYS.CONFIG, JSON.stringify(appState.config));
+          }
+          renderAllViews();
+          renderAdminView();
+          showToast('Cópia restaurada com sucesso!');
+        } catch (err) {
+          showToast('Arquivo inválido.', 'error');
+        }
+      };
+      reader.readAsText(file);
+    }
+  </script>
+</body>
+</html>
