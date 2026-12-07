@@ -10,10 +10,9 @@ window.MEL_CONFIG = {
   adminEmail: 'melimports30@gmail.com',
 
   // 3. Dados do seu projeto no Supabase (Project Settings > API)
-  supabaseUrl: 'NEXT_PUBLIC_SUPABASE_URL=https://hjniompmwyjefjgjcsvn.supabase.co',
-  supabaseAnonKey: 'NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_ulIMnd-vn-4YChOm5n6txA_rjMwDhyf',
+  supabaseUrl: 'https://hjniompmwyjefjgjcsvn.supabase.co',
+  supabaseAnonKey: 'sb_publishable_ulIMnd-vn-4YChOm5n6txA_rjMwDhyf',
 
   // 4. Opcional: URL do Web App do Google Apps Script para enviar pedidos à planilha
   sheetsWebhookUrl: ''
 };
-
